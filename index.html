@@ -94,6 +94,8 @@ button{cursor:pointer}
 
 .note{font-size:12px;color:var(--muted);line-height:1.5}
 
+.saved{font-size:12px;color:var(--green);margin-top:10px}
+
 @media(max-width:420px){
 
 .itemfields{grid-template-columns:1fr 1fr}
@@ -138,13 +140,37 @@ button{cursor:pointer}
 
 <div class="grid">
 
-<div class="field"><label>ราคากาแฟ (บาท/ถุง)</label><input id="beanPrice" type="number" value="465" min="0"></div>
+<div class="field">
 
-<div class="field"><label>น้ำหนักกาแฟ (กรัม)</label><input id="beanPack" type="number" value="1000" min="1"></div>
+<label>ราคากาแฟ (บาท/ถุง)</label>
 
-<div class="field"><label>ใช้กาแฟต่อแก้ว (กรัม)</label><input id="dose" type="number" value="20" min="0" step=".1"></div>
+<input id="beanPrice" type="number" value="465" min="0">
 
-<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell" type="number" value="60" min="0"></div>
+</div>
+
+<div class="field">
+
+<label>น้ำหนักกาแฟ (กรัม)</label>
+
+<input id="beanPack" type="number" value="1000" min="1">
+
+</div>
+
+<div class="field">
+
+<label>ใช้กาแฟต่อแก้ว (กรัม)</label>
+
+<input id="dose" type="number" value="20" min="0" step=".1">
+
+</div>
+
+<div class="field">
+
+<label>ราคาขายต่อแก้ว (บาท)</label>
+
+<input id="sell" type="number" value="60" min="0">
+
+</div>
 
 </div>
 
@@ -176,9 +202,17 @@ button{cursor:pointer}
 
 </div>
 
-<div class="big"><small>ต้นทุนรวมต่อแก้ว</small><b id="totalBig">฿0.00</b></div>
+<div class="big">
+
+<small>ต้นทุนรวมต่อแก้ว</small>
+
+<b id="totalBig">฿0.00</b>
+
+</div>
 
 <p class="note">* กำไรนี้ยังไม่หักค่าเช่า ค่าแรง ค่าน้ำ ค่าไฟ ค่าขนส่ง และค่าใช้จ่ายอื่นของร้าน</p>
+
+<p class="saved" id="saveStatus">✓ ระบบบันทึกข้อมูลอัตโนมัติ</p>
 
 </div>
 
@@ -208,9 +242,21 @@ button{cursor:pointer}
 
 <div class="grid">
 
-<div class="field"><label>จำนวนแก้วที่ขายต่อวัน</label><input id="cups" type="number" value="50" min="0"></div>
+<div class="field">
 
-<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell2" type="number" value="60" min="0"></div>
+<label>จำนวนแก้วที่ขายต่อวัน</label>
+
+<input id="cups" type="number" value="50" min="0">
+
+</div>
+
+<div class="field">
+
+<label>ราคาขายต่อแก้ว (บาท)</label>
+
+<input id="sell2" type="number" value="60" min="0">
+
+</div>
 
 </div>
 
@@ -260,7 +306,79 @@ const $=id=>document.getElementById(id);
 
 const money=n=>"฿"+(Number(n)||0).toFixed(2);
 
-function itemCost(x){return x.pack>0?(x.price/x.pack*x.usage):0}
+function saveData(){
+
+try{
+
+const data={
+
+items:items,
+
+beanPrice:$("beanPrice").value,
+
+beanPack:$("beanPack").value,
+
+dose:$("dose").value,
+
+sell:$("sell").value,
+
+cups:$("cups").value,
+
+sell2:$("sell2").value
+
+};
+
+localStorage.setItem("coffeeCostData",JSON.stringify(data));
+
+$("saveStatus").textContent="✓ บันทึกข้อมูลแล้ว";
+
+}catch(error){
+
+$("saveStatus").textContent="ไม่สามารถบันทึกข้อมูลได้";
+
+}
+
+}
+
+function loadData(){
+
+try{
+
+const saved=localStorage.getItem("coffeeCostData");
+
+if(!saved)return;
+
+const data=JSON.parse(saved);
+
+if(Array.isArray(data.items)){
+
+items=data.items;
+
+}
+
+["beanPrice","beanPack","dose","sell","cups","sell2"].forEach(id=>{
+
+if(data[id]!==undefined){
+
+$(id).value=data[id];
+
+}
+
+});
+
+}catch(error){
+
+console.log("ไม่สามารถโหลดข้อมูลเดิมได้");
+
+}
+
+}
+
+function itemCost(x){
+
+return x.pack>0?(x.price/x.pack*x.usage):0;
+
+}
 
 function render(){
 
@@ -272,15 +390,39 @@ $("itemList").innerHTML=items.map((x,i)=>`
 
 <div>
 
-<div class="itemtop"><strong>${x.name}</strong><button class="remove" onclick="removeItem(${i})">ลบ</button></div>
+<div class="itemtop">
+
+<strong>${x.name}</strong>
+
+<button class="remove" onclick="removeItem(${i})">ลบ</button>
+
+</div>
 
 <div class="itemfields">
 
-<div><label>ราคาซื้อ (บาท)</label><input type="number" min="0" value="${x.price}" onchange="updateItem(${i},'price',this.value)"></div>
+<div>
 
-<div><label>ปริมาณในแพ็ก</label><input type="number" min="0" value="${x.pack}" onchange="updateItem(${i},'pack',this.value)"></div>
+<label>ราคาซื้อ (บาท)</label>
 
-<div class="usage"><label>ใช้ต่อแก้ว (${x.unit})</label><input type="number" min="0" step=".1" value="${x.usage}" onchange="updateItem(${i},'usage',this.value)"></div>
+<input type="number" min="0" value="${x.price}" onchange="updateItem(${i},'price',this.value)">
+
+</div>
+
+<div>
+
+<label>ปริมาณในแพ็ก</label>
+
+<input type="number" min="0" value="${x.pack}" onchange="updateItem(${i},'pack',this.value)">
+
+</div>
+
+<div class="usage">
+
+<label>ใช้ต่อแก้ว (${x.unit})</label>
+
+<input type="number" min="0" step=".1" value="${x.usage}" onchange="updateItem(${i},'usage',this.value)">
+
+</div>
 
 </div>
 
@@ -294,7 +436,9 @@ $("costItems").innerHTML=items.map(x=>`
 
 <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px">
 
-<span>${x.emoji} ${x.name}</span><b>${money(itemCost(x))}</b>
+<span>${x.emoji} ${x.name}</span>
+
+<b>${money(itemCost(x))}</b>
 
 </div>`).join("");
 
@@ -302,21 +446,61 @@ calc();
 
 }
 
-window.updateItem=(i,k,v)=>{items[i][k]=Math.max(0,Number(v)||0);render()};
+window.updateItem=(i,k,v)=>{
 
-window.removeItem=i=>{items.splice(i,1);render()};
+items[i][k]=Math.max(0,Number(v)||0);
+
+render();
+
+saveData();
+
+};
+
+window.removeItem=i=>{
+
+items.splice(i,1);
+
+render();
+
+saveData();
+
+};
 
 $("addItem").onclick=()=>{
 
 let name=prompt("ชื่อวัตถุดิบ เช่น ผงมัทฉะ");
 
-if(name&&name.trim()){items.push({name:name.trim(),emoji:"🧺",price:0,pack:1,usage:0,unit:"กรัม"});render()}
+if(name&&name.trim()){
+
+items.push({
+
+name:name.trim(),
+
+emoji:"🧺",
+
+price:0,
+
+pack:1,
+
+usage:0,
+
+unit:"กรัม"
+
+});
+
+render();
+
+saveData();
+
+}
 
 };
 
 function calc(){
 
-let bean=$("beanPack").value>0?$("beanPrice").value/$("beanPack").value*$("dose").value:0;
+let bean=$("beanPack").value>0
+
+?Number($("beanPrice").value)/Number($("beanPack").value)*Number($("dose").value):0;
 
 let other=items.reduce((s,x)=>s+itemCost(x),0);
 
@@ -348,19 +532,47 @@ $("monthlyProfit").textContent=money(cups*(sell2-total)*30);
 
 }
 
-document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+document.querySelectorAll("input").forEach(el=>{
+
+el.addEventListener("input",()=>{
+
+calc();
+
+saveData();
+
+});
+
+el.addEventListener("change",()=>{
+
+calc();
+
+saveData();
+
+});
+
+});
 
 document.querySelectorAll(".tab").forEach(b=>{
 
 b.onclick=()=>{
 
-document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));
+document.querySelectorAll(".tab").forEach(t=>{
 
-document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));
+t.classList.toggle("active",t===b);
+
+});
+
+document.querySelectorAll(".panel").forEach(p=>{
+
+p.classList.toggle("active",p.id===b.dataset.tab);
+
+});
 
 };
 
 });
+
+loadData();
 
 render();
 
