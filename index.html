@@ -1,114 +1,371 @@
-<!doctype html>
+
+
+<!DOCTYPE html>
+
 <html lang="th">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#38271f">
-<meta name="description" content="Coffee Cost คำนวณต้นทุนเมล็ดกาแฟและกำไรร้านกาแฟ">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#211b18">
+
 <title>Coffee Cost</title>
+
 <style>
-:root{--coffee:#38271f;--brown:#76543e;--cream:#f6f0e8;--paper:#fffdf9;--muted:#82776e;--line:#e9dfd4;--green:#276749}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--coffee);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:84px}
-header{background:var(--coffee);color:#fff;padding:22px 18px 18px;border-radius:0 0 24px 24px}
-.brand{font-size:12px;letter-spacing:2px;color:#d9c6b4;font-weight:700}.headrow{display:flex;align-items:center;justify-content:space-between;margin-top:6px}h1{font-size:25px;margin:0}.tagline{font-size:13px;color:#e6d9ce;margin-top:5px}
-main{max-width:680px;margin:auto;padding:16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #38271f08}
-h2{font-size:17px;margin:0 0 12px}.sub{font-size:12px;color:var(--muted);margin-top:-6px;margin-bottom:12px}
-label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:white;color:var(--coffee);outline:none}input:focus,select:focus{border-color:var(--brown)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{background:#f1e8dd;border-radius:14px;padding:13px}.result small{display:block;color:var(--muted);font-size:12px}.result strong{display:block;font-size:24px;margin-top:3px}.green{color:var(--green)}
-button{border:0;border-radius:12px;padding:12px 15px;background:var(--coffee);color:white;font-size:14px;font-weight:700;cursor:pointer}.btn-light{background:#eee4d9;color:var(--coffee)}.btn-full{width:100%;margin-top:12px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fffdf9;border-top:1px solid var(--line);display:flex;justify-content:center;gap:0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{flex:1;max-width:220px;background:transparent;color:var(--muted);font-size:12px;padding:8px 4px}.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:var(--brown);background:#f3ece4}
-.page{display:none}.page.active{display:block}.product{display:flex;gap:12px;align-items:center}.bean{width:64px;height:64px;border-radius:14px;background:linear-gradient(145deg,#d7b28c,#6b422b);display:grid;place-items:center;font-size:27px;flex-shrink:0}.product h3{font-size:15px;margin:0 0 4px}.product p{font-size:12px;color:var(--muted);margin:0 0 7px}.price{font-weight:800}.product-actions{margin-left:auto;display:flex;flex-direction:column;gap:6px}.product-actions button{padding:8px 10px;font-size:12px;white-space:nowrap}
-.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.pill{display:inline-block;background:#efe5da;color:#694b36;padding:4px 8px;border-radius:20px;font-size:11px;margin-bottom:8px}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}.empty{color:var(--muted);font-size:13px;text-align:center;padding:22px}
-@media(min-width:600px){main{padding:22px}.panel{padding:20px}}
+
+:root{--ink:#241d19;--muted:#766b63;--cream:#faf7f2;--card:#fff;--accent:#8b5738;--line:#e9e0d7;--green:#26734d}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+header{background:#211b18;color:#fff;padding:22px 18px 18px}
+
+header h1{margin:0;font-size:24px}
+
+header p{margin:6px 0 0;color:#d7c9bd;font-size:13px}
+
+main{max-width:760px;margin:auto;padding:14px}
+
+.tabs{display:flex;gap:7px;position:sticky;top:0;background:var(--cream);padding:8px 0;z-index:2}
+
+.tab{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 5px;font-weight:700;color:var(--muted)}
+
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.panel{display:none}
+
+.panel.active{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #38200b08}
+
+h2{font-size:18px;margin:3px 0 12px}
+
+.sub{font-size:13px;color:var(--muted);margin-top:-6px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.field{margin:9px 0}
+
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+
+input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+
+.item{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:12px 0}
+
+.item:last-child{border:0}
+
+.emoji{width:42px;height:42px;background:#f4ece4;border-radius:12px;display:grid;place-items:center;font-size:23px}
+
+.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+
+.itemtop strong{font-size:14px}
+
+.remove{border:0;background:#f7eeee;color:#a33;border-radius:8px;padding:5px 8px}
+
+.itemfields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+
+.itemfields label{font-size:10px;color:var(--muted);display:block;margin:7px 0 4px}
+
+.itemfields input{font-size:14px;padding:9px}
+
+.cost{font-weight:700;color:var(--green);font-size:13px;margin-top:7px}
+
+button{cursor:pointer}
+
+.add{width:100%;border:1px dashed var(--accent);background:#fff8f1;color:var(--accent);padding:12px;border-radius:12px;font-weight:700;margin-top:10px}
+
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+
+.metric{background:#f7f1eb;border-radius:12px;padding:12px}
+
+.metric small{color:var(--muted);display:block;font-size:12px}
+
+.metric b{font-size:20px}
+
+.big{background:#211b18;color:#fff;padding:17px;border-radius:15px;margin-top:12px}
+
+.big small{color:#d7c9bd}
+
+.big b{display:block;font-size:29px;margin-top:4px}
+
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+
+@media(max-width:420px){
+
+.itemfields{grid-template-columns:1fr 1fr}
+
+.itemfields .usage{grid-column:span 2}
+
+.grid{gap:8px}
+
+}
+
 </style>
+
 </head>
+
 <body>
+
 <header>
- <div class="brand">COFFEE BUSINESS TOOL</div>
- <div class="headrow"><h1>☕ Coffee Cost</h1><button id="installBtn" class="btn-light" hidden>ติดตั้งแอป</button></div>
- <div class="tagline">รู้ต้นทุนก่อนขาย วางแผนกำไรได้ง่ายขึ้น</div>
+
+<h1>☕ Coffee Cost</h1>
+
+<p>คำนวณต้นทุนต่อแก้ว และวางแผนกำไรของร้านกาแฟ</p>
+
 </header>
+
 <main>
-<section id="calc" class="page active">
- <div class="panel">
-  <span class="pill">01 · COST CALCULATOR</span><h2>คำนวณต้นทุนเมล็ดกาแฟ</h2>
-  <div class="grid2">
-   <div><label for="beanPrice">ราคาซื้อ (บาท)</label><input id="beanPrice" type="number" min="0" step="0.01" value="465"></div>
-   <div><label for="beanWeight">น้ำหนักทั้งหมด (กรัม)</label><input id="beanWeight" type="number" min="1" value="1000"></div>
-  </div>
-  <label for="dose">ใช้กาแฟต่อแก้ว (กรัม)</label><input id="dose" type="number" min="0.1" step="0.1" value="20">
-  <div class="grid2" style="margin-top:14px">
-   <div class="result"><small>ต้นทุนเมล็ดต่อแก้ว</small><strong id="costCup">9.30 ฿</strong></div>
-   <div class="result"><small>ชงได้เต็มแก้ว</small><strong id="cups">50 แก้ว</strong></div>
-   <div class="result"><small>ราคาต่อกรัม</small><strong id="costGram">0.465 ฿</strong></div>
-   <div class="result"><small>กาแฟเหลือ</small><strong id="leftover">0 กรัม</strong></div>
-  </div>
-  <p class="note">คำนวณจากน้ำหนักกาแฟเต็มถุง ยังไม่หักการสูญเสียจากการบดทิ้งหรือการปรับเครื่อง</p>
- </div>
- <div class="panel">
-  <h2>ลองเปรียบเทียบปริมาณกาแฟ</h2><div id="doseTable"></div>
- </div>
+
+<div class="tabs">
+
+<button class="tab active" data-tab="cost">ต้นทุนต่อแก้ว</button>
+
+<button class="tab" data-tab="items">วัตถุดิบ</button>
+
+<button class="tab" data-tab="profit">คำนวณกำไร</button>
+
+</div>
+
+<section id="cost" class="panel active">
+
+<div class="card">
+
+<h2>ต้นทุนเมล็ดกาแฟ</h2>
+
+<div class="grid">
+
+<div class="field"><label>ราคากาแฟ (บาท/ถุง)</label><input id="beanPrice" type="number" value="465" min="0"></div>
+
+<div class="field"><label>น้ำหนักกาแฟ (กรัม)</label><input id="beanPack" type="number" value="1000" min="1"></div>
+
+<div class="field"><label>ใช้กาแฟต่อแก้ว (กรัม)</label><input id="dose" type="number" value="20" min="0" step=".1"></div>
+
+<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell" type="number" value="60" min="0"></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>ต้นทุนวัตถุดิบอื่น ๆ</h2>
+
+<p class="sub">แก้ไขราคาและปริมาณใช้ต่อแก้วได้ในแท็บวัตถุดิบ</p>
+
+<div id="costItems"></div>
+
+</div>
+
+<div class="card">
+
+<h2>สรุปต้นทุน</h2>
+
+<div class="summary">
+
+<div class="metric"><small>ต้นทุนเมล็ดกาแฟ</small><b id="beanCost">฿0.00</b></div>
+
+<div class="metric"><small>วัตถุดิบอื่น ๆ</small><b id="otherCost">฿0.00</b></div>
+
+<div class="metric"><small>ต้นทุนรวมต่อแก้ว</small><b id="totalCost">฿0.00</b></div>
+
+<div class="metric"><small>กำไรขั้นต้นต่อแก้ว</small><b id="gross">฿0.00</b></div>
+
+</div>
+
+<div class="big"><small>ต้นทุนรวมต่อแก้ว</small><b id="totalBig">฿0.00</b></div>
+
+<p class="note">* กำไรนี้ยังไม่หักค่าเช่า ค่าแรง ค่าน้ำ ค่าไฟ ค่าขนส่ง และค่าใช้จ่ายอื่นของร้าน</p>
+
+</div>
+
 </section>
-<section id="shop" class="page">
- <div class="panel"><span class="pill">02 · COFFEE SHOP</span><h2>เลือกซื้อเมล็ดกาแฟ</h2><p class="sub">ตัวอย่างรายการสินค้า — แก้ไขชื่อและราคาได้ในขั้นตอนตั้งค่าร้าน</p><div id="products"></div></div>
- <div class="panel"><h2>รายการที่เลือก</h2><div id="cart"><div class="empty">ยังไม่มีสินค้าในรายการ</div></div></div>
+
+<section id="items" class="panel">
+
+<div class="card">
+
+<h2>จัดการวัตถุดิบ</h2>
+
+<p class="sub">กรอกราคาที่ซื้อ ปริมาณในบรรจุภัณฑ์ และปริมาณที่ใช้ต่อแก้ว</p>
+
+<div id="itemList"></div>
+
+<button class="add" id="addItem">＋ เพิ่มวัตถุดิบอื่น</button>
+
+</div>
+
 </section>
-<section id="profit" class="page">
- <div class="panel"><span class="pill">03 · PROFIT PLANNER</span><h2>คำนวณกำไรต่อแก้ว</h2>
-  <label for="selling">ราคาขายต่อแก้ว (บาท)</label><input id="selling" type="number" min="0" step="0.5" value="60">
-  <label for="otherCost">ต้นทุนอื่นต่อแก้ว (นม แก้ว ไซรัป ฯลฯ) (บาท)</label><input id="otherCost" type="number" min="0" step="0.1" value="10">
-  <label for="dailyCups">จำนวนแก้วที่ขายต่อวัน</label><input id="dailyCups" type="number" min="0" value="50">
-  <div class="grid2" style="margin-top:14px">
-   <div class="result"><small>ต้นทุนรวมต่อแก้ว</small><strong id="totalCost">19.30 ฿</strong></div>
-   <div class="result"><small>กำไรต่อแก้ว</small><strong id="profitCup" class="green">40.70 ฿</strong></div>
-   <div class="result"><small>ยอดขายต่อวัน</small><strong id="dailySales">3,000 ฿</strong></div>
-   <div class="result"><small>กำไรขั้นต้นต่อวัน</small><strong id="dailyProfit" class="green">2,035 ฿</strong></div>
-  </div>
-  <p class="note">กำไรนี้เป็นกำไรขั้นต้นหลังหักต้นทุนวัตถุดิบที่กรอกเท่านั้น ยังไม่รวมค่าเช่า ค่าแรง ค่าน้ำไฟ ภาษี ค่าธรรมเนียมแพลตฟอร์ม และของเสีย</p>
- </div>
+
+<section id="profit" class="panel">
+
+<div class="card">
+
+<h2>วางแผนกำไรรายวัน</h2>
+
+<div class="grid">
+
+<div class="field"><label>จำนวนแก้วที่ขายต่อวัน</label><input id="cups" type="number" value="50" min="0"></div>
+
+<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell2" type="number" value="60" min="0"></div>
+
+</div>
+
+<div class="summary">
+
+<div class="metric"><small>ยอดขายต่อวัน</small><b id="dailySales">฿0</b></div>
+
+<div class="metric"><small>ต้นทุนต่อวัน</small><b id="dailyCost">฿0</b></div>
+
+<div class="metric"><small>กำไรขั้นต้นต่อวัน</small><b id="dailyProfit">฿0</b></div>
+
+<div class="metric"><small>กำไรขั้นต้นต่อ 30 วัน</small><b id="monthlyProfit">฿0</b></div>
+
+</div>
+
+<p class="note">เป็นการประมาณจากจำนวนแก้วที่ขายได้ทุกวัน และยังไม่หักค่าใช้จ่ายประจำร้าน</p>
+
+</div>
+
 </section>
+
 </main>
-<nav class="tabs">
- <button class="tab active" data-page="calc"><span>🧮</span>คำนวณต้นทุน</button>
- <button class="tab" data-page="shop"><span>🛍️</span>ร้านกาแฟ</button>
- <button class="tab" data-page="profit"><span>📈</span>คำนวณกำไร</button>
-</nav>
+
 <script>
-const $=id=>document.getElementById(id);
-const money=n=>(Number.isFinite(n)?n:0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
-const num=id=>Math.max(0,Number($(id).value)||0);
-function calculate(){
- const price=num('beanPrice'),weight=num('beanWeight'),dose=num('dose');
- const valid=price>0&&weight>0&&dose>0,perGram=valid?price/weight:0,cost=perGram*dose,cups=valid?Math.floor(weight/dose):0,left=valid?weight-cups*dose:0;
- $('costCup').textContent=valid?money(cost)+' ฿':'—';$('cups').textContent=valid?cups+' แก้ว':'—';$('costGram').textContent=valid?money(perGram)+' ฿':'—';$('leftover').textContent=valid?money(left)+' กรัม':'—';
- $('doseTable').innerHTML=[18,20,22].map(g=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${g} กรัม · ${valid?Math.floor(weight/g):0} แก้ว</span><b>${valid?money(perGram*g)+' บาท/แก้ว':'—'}</b></div>`).join('');
- updateProfit(cost);
-}
-function updateProfit(beanCost){
- const total=beanCost+num('otherCost'),sell=num('selling'),qty=num('dailyCups'),profit=sell-total;
- $('totalCost').textContent=money(total)+' ฿';$('profitCup').textContent=money(profit)+' ฿';$('profitCup').className=profit>=0?'green':'';
- $('dailySales').textContent=money(sell*qty)+' ฿';$('dailyProfit').textContent=money(profit*qty)+' ฿';$('dailyProfit').className=profit>=0?'green':'';
-}
-['beanPrice','beanWeight','dose','selling','otherCost','dailyCups'].forEach(id=>$(id).addEventListener('input',calculate));
-const catalog=[
- {id:1,name:'เมล็ดกาแฟ House Blend',detail:'คั่วกลางเข้ม · เหมาะกับเมนูนม',weight:1000,price:465},
- {id:2,name:'เมล็ดกาแฟ Espresso Blend',detail:'คั่วเข้ม · โทนช็อกโกแลตและโกโก้',weight:1000,price:550},
- {id:3,name:'เมล็ดกาแฟ Arabica',detail:'คั่วกลาง · กลิ่นหอมและรสสมดุล',weight:500,price:320}
+
+let items=[
+
+{name:"นม",emoji:"🥛",price:99,pack:1000,usage:90,unit:"ml"},
+
+{name:"แก้ว + ฝา",emoji:"🥤",price:180,pack:50,usage:1,unit:"ชุด"},
+
+{name:"หลอด",emoji:"🧋",price:45,pack:100,usage:1,unit:"เส้น"},
+
+{name:"ไซรัป",emoji:"🍯",price:35,pack:800,usage:15,unit:"ml"},
+
+{name:"น้ำตาล",emoji:"🍬",price:40,pack:1000,usage:10,unit:"กรัม"},
+
+{name:"ผงโกโก้",emoji:"🍫",price:120,pack:500,usage:15,unit:"กรัม"},
+
+{name:"ผงชา",emoji:"🍵",price:150,pack:500,usage:15,unit:"กรัม"},
+
+{name:"น้ำแข็ง",emoji:"🧊",price:60,pack:5000,usage:200,unit:"กรัม"}
+
 ];
-let cart=[];
-function renderShop(){
- $('products').innerHTML=catalog.map(p=>`<div class="product" style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="bean">☕</div><div style="min-width:0"><h3>${p.name}</h3><p>${p.detail}</p><div class="price">${p.price.toLocaleString('th-TH')} บาท / ${p.weight.toLocaleString('th-TH')} กรัม</div></div><div class="product-actions"><button onclick="selectBean(${p.id})">คำนวณ</button><button class="btn-light" onclick="addCart(${p.id})">เลือกซื้อ</button></div></div>`).join('');
- $('cart').innerHTML=cart.length?cart.map(id=>{const p=catalog.find(x=>x.id===id);return `<div style="display:flex;justify-content:space-between;padding:8px 0"><span>${p.name}</span><b>${p.price} ฿</b></div>`}).join('')+'<p class="note">รายการนี้เป็นตะกร้าตัวอย่าง ยังไม่ได้เชื่อมต่อระบบสั่งซื้อหรือชำระเงินจริง</p>':'<div class="empty">ยังไม่มีสินค้าในรายการ</div>';
+
+const $=id=>document.getElementById(id);
+
+const money=n=>"฿"+(Number(n)||0).toFixed(2);
+
+function itemCost(x){return x.pack>0?(x.price/x.pack*x.usage):0}
+
+function render(){
+
+$("itemList").innerHTML=items.map((x,i)=>`
+
+<div class="item">
+
+<div class="emoji">${x.emoji}</div>
+
+<div>
+
+<div class="itemtop"><strong>${x.name}</strong><button class="remove" onclick="removeItem(${i})">ลบ</button></div>
+
+<div class="itemfields">
+
+<div><label>ราคาซื้อ (บาท)</label><input type="number" min="0" value="${x.price}" onchange="updateItem(${i},'price',this.value)"></div>
+
+<div><label>ปริมาณในแพ็ก</label><input type="number" min="0" value="${x.pack}" onchange="updateItem(${i},'pack',this.value)"></div>
+
+<div class="usage"><label>ใช้ต่อแก้ว (${x.unit})</label><input type="number" min="0" step=".1" value="${x.usage}" onchange="updateItem(${i},'usage',this.value)"></div>
+
+</div>
+
+<div class="cost">ต้นทุน ${money(itemCost(x))} / แก้ว</div>
+
+</div>
+
+</div>`).join("");
+
+$("costItems").innerHTML=items.map(x=>`
+
+<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px">
+
+<span>${x.emoji} ${x.name}</span><b>${money(itemCost(x))}</b>
+
+</div>`).join("");
+
+calc();
+
 }
-window.selectBean=id=>{const p=catalog.find(x=>x.id===id);$('beanPrice').value=p.price;$('beanWeight').value=p.weight;document.querySelector('[data-page="calc"]').click();calculate();};
-window.addCart=id=>{cart.push(id);renderShop();};
-document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.page));}));
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false;});
-$('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true;});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-calculate();renderShop();
+
+window.updateItem=(i,k,v)=>{items[i][k]=Math.max(0,Number(v)||0);render()};
+
+window.removeItem=i=>{items.splice(i,1);render()};
+
+$("addItem").onclick=()=>{
+
+let name=prompt("ชื่อวัตถุดิบ เช่น ผงมัทฉะ");
+
+if(name&&name.trim()){items.push({name:name.trim(),emoji:"🧺",price:0,pack:1,usage:0,unit:"กรัม"});render()}
+
+};
+
+function calc(){
+
+let bean=$("beanPack").value>0?$("beanPrice").value/$("beanPack").value*$("dose").value:0;
+
+let other=items.reduce((s,x)=>s+itemCost(x),0);
+
+let total=bean+other;
+
+let sell=Number($("sell").value)||0;
+
+$("beanCost").textContent=money(bean);
+
+$("otherCost").textContent=money(other);
+
+$("totalCost").textContent=money(total);
+
+$("totalBig").textContent=money(total);
+
+$("gross").textContent=money(sell-total);
+
+let cups=Number($("cups").value)||0;
+
+let sell2=Number($("sell2").value)||0;
+
+$("dailySales").textContent=money(cups*sell2);
+
+$("dailyCost").textContent=money(cups*total);
+
+$("dailyProfit").textContent=money(cups*(sell2-total));
+
+$("monthlyProfit").textContent=money(cups*(sell2-total)*30);
+
+}
+
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",calc));
+
+document.querySelectorAll(".tab").forEach(b=>{
+
+b.onclick=()=>{
+
+document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));
+
+document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));
+
+};
+
+});
+
+render();
+
 </script>
-</body></html>
+
+</body>
+
+</html>
