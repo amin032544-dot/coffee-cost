@@ -8,7 +8,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <meta name="theme-color" content="#211b18">
 
@@ -16,63 +16,49 @@
 
 <style>
 
-:root{--ink:#241d19;--muted:#766b63;--cream:#faf7f2;--card:#fff;--accent:#8b5738;--line:#e9e0d7;--green:#26734d}
+:root{--ink:#241d19;--muted:#766b63;--cream:#faf7f2;--card:#fff;--accent:#8b5738;--line:#e9e0d7;--green:#26734d;--red:#a33}
 
 *{box-sizing:border-box}
 
 body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 
-header{background:#211b18;color:white;padding:22px 18px 18px}
+header{background:#211b18;color:white;padding:20px 18px}
 
-header h1{margin:0;font-size:24px}
+header h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#d7c9bd;font-size:13px}
 
-header p{margin:6px 0 0;color:#d7c9bd;font-size:13px}
+main{max-width:760px;margin:auto;padding:12px}
 
-main{max-width:760px;margin:auto;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;position:sticky;top:0;background:var(--cream);padding:8px 0;z-index:3}
 
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;background:var(--cream);padding:8px 0;z-index:2}
-
-.tab{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 3px;font-weight:700;color:var(--muted);font-size:12px}
+.tab{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 2px;font-weight:700;color:var(--muted);font-size:12px}
 
 .tab.active{background:var(--accent);color:white;border-color:var(--accent)}
 
 .panel{display:none}.panel.active{display:block}
 
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #38200b08}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #38200b08}
 
 h2{font-size:18px;margin:3px 0 12px}
 
-.sub,.note{font-size:12px;color:var(--muted);line-height:1.5}
+.sub,.note{font-size:12px;color:var(--muted);line-height:1.6}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 
 .field{margin:9px 0}
 
 label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
 
-input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:white;color:var(--ink);min-width:0}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:white;color:var(--ink);min-width:0}
 
 button{cursor:pointer}
 
-.add,.primary{width:100%;border:1px dashed var(--accent);background:#fff8f1;color:var(--accent);padding:12px;border-radius:12px;font-weight:700;margin-top:10px}
+.add,.primary,.secondary{width:100%;border:1px dashed var(--accent);background:#fff8f1;color:var(--accent);padding:12px;border-radius:11px;font-weight:700;margin-top:9px}
 
 .primary{background:var(--accent);color:white;border:0}
 
-.remove{border:0;background:#f7eeee;color:#a33;border-radius:8px;padding:7px 9px}
+.secondary{border:1px solid var(--line);background:#fff;color:var(--ink)}
 
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-
-.metric{background:#f7f1eb;border-radius:12px;padding:12px}
-
-.metric small{color:var(--muted);display:block;font-size:12px}
-
-.metric b{font-size:20px}
-
-.big{background:#211b18;color:white;padding:17px;border-radius:15px;margin-top:12px}
-
-.big small{color:#d7c9bd}.big b{display:block;font-size:29px;margin-top:4px}
-
-.saved{font-size:12px;color:var(--green);margin-top:10px}
+.remove{border:0;background:#f7eeee;color:var(--red);border-radius:8px;padding:8px}
 
 .entry{border-bottom:1px solid var(--line);padding:12px 0}
 
@@ -84,29 +70,47 @@ button{cursor:pointer}
 
 .cost{font-weight:700;color:var(--green);font-size:13px;margin-top:7px}
 
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.metric{background:#f7f1eb;border-radius:11px;padding:11px}
+
+.metric small{color:var(--muted);display:block;font-size:12px}
+
+.metric b{font-size:19px}
+
+.big{background:#211b18;color:white;padding:16px;border-radius:14px;margin-top:12px}
+
+.big small{color:#d7c9bd}.big b{display:block;font-size:28px;margin-top:4px}
+
+.saved{font-size:12px;color:var(--green);margin-top:10px}
+
 .recipe{border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0;background:#fff}
 
-.recipe-line{display:grid;grid-template-columns:1fr 90px 70px 34px;gap:6px;align-items:center;margin:8px 0}
+.recipe-line{display:grid;grid-template-columns:1fr 76px 34px;gap:5px;align-items:center;margin:8px 0}
 
-.recipe-line select,.recipe-line input{padding:9px;font-size:13px}
+.recipe-line select,.recipe-line input{padding:9px;font-size:12px}
 
-.linecost{font-size:12px;color:var(--green);font-weight:700}
+.linecost{font-size:11px;color:var(--green);font-weight:700}
 
-.smallbtn{border:0;border-radius:8px;padding:8px;background:#f7eeee;color:#a33}
+.smallbtn{border:0;border-radius:8px;padding:8px;background:#f7eeee;color:var(--red)}
 
-.recipe-total{background:#f7f1eb;border-radius:10px;padding:12px;margin-top:10px}
+.recipe-total{background:#f7f1eb;border-radius:10px;padding:11px;margin-top:10px;font-size:13px}
 
 .recipe-total b{color:var(--green)}
 
-@media(max-width:430px){
+.photo{width:65px;height:65px;object-fit:cover;border-radius:10px;background:#f3eee8}
 
- .tab{font-size:11px;padding:10px 1px}
+.itemhead{display:flex;align-items:center;gap:10px}
 
- .recipe-line{grid-template-columns:1fr 65px 60px 30px;gap:4px}
+.pill{display:inline-block;background:#f2e9df;border-radius:20px;padding:4px 8px;font-size:11px;color:#795239}
 
- .recipe-line select,.recipe-line input{font-size:12px;padding:8px}
+.backup{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-}
+.backup button{margin:0}
+
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+
+@media(max-width:430px){.tab{font-size:10px;padding:10px 1px}.recipe-line{grid-template-columns:1fr 65px 30px}}
 
 </style>
 
@@ -118,7 +122,7 @@ button{cursor:pointer}
 
 <h1>☕ Coffee Cost</h1>
 
-<p>คำนวณต้นทุน วัตถุดิบ สูตรเครื่องดื่ม และกำไรของร้านกาแฟ</p>
+<p>จัดการวัตถุดิบ สูตรเครื่องดื่ม ต้นทุน และกำไรของร้านกาแฟ</p>
 
 </header>
 
@@ -140,29 +144,27 @@ button{cursor:pointer}
 
 <div class="card">
 
-<h2>ต้นทุนเมล็ดกาแฟ</h2>
+<h2>ต้นทุนเมล็ดกาแฟหลัก</h2>
 
 <div class="grid">
 
-<div class="field"><label>ราคากาแฟ (บาท/ถุง)</label><input id="beanPrice" type="number" value="465" min="0"></div>
+<div class="field"><label>ราคากาแฟ (บาท/ถุง)</label><input id="beanPrice" type="number" min="0" value="465"></div>
 
-<div class="field"><label>น้ำหนักกาแฟ (กรัม)</label><input id="beanPack" type="number" value="1000" min="1"></div>
+<div class="field"><label>น้ำหนักกาแฟ (กรัม)</label><input id="beanPack" type="number" min="1" value="1000"></div>
 
-<div class="field"><label>ใช้กาแฟต่อแก้ว (กรัม)</label><input id="dose" type="number" value="20" min="0" step=".1"></div>
+<div class="field"><label>ใช้กาแฟต่อแก้ว (กรัม)</label><input id="dose" type="number" min="0" step=".1" value="20"></div>
 
-<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell" type="number" value="60" min="0"></div>
+<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell" type="number" min="0" value="60"></div>
 
 </div>
 
-<p class="note">ส่วนนี้เป็นเครื่องคำนวณต้นทุนเมนูหลักแบบเดิม</p>
+<p class="note">ส่วนนี้เป็นเครื่องคำนวณต้นทุนเมนูหลักแบบเดิม หากต้องการใช้เมล็ดชนิดอื่น สามารถเลือกได้ในสูตรเครื่องดื่ม</p>
 
 </div>
 
 <div class="card">
 
 <h2>ต้นทุนวัตถุดิบอื่น ๆ</h2>
-
-<p class="sub">แก้ไขราคาและปริมาณใช้ต่อแก้วได้ในแท็บวัตถุดิบ</p>
 
 <div id="costItems"></div>
 
@@ -198,9 +200,9 @@ button{cursor:pointer}
 
 <div class="card">
 
-<h2>จัดการเมล็ดกาแฟหลายชนิด</h2>
+<h2>☕ เมล็ดกาแฟหลายชนิด</h2>
 
-<p class="sub">เพิ่มเมล็ดแต่ละชนิด พร้อมราคาซื้อและน้ำหนักแพ็กของตัวเอง สูตรเครื่องดื่มจะเลือกใช้เมล็ดชนิดใดก็ได้</p>
+<p class="sub">เพิ่มเมล็ดกาแฟแต่ละชนิด พร้อมราคาซื้อและน้ำหนักถุง สูตรเครื่องดื่มสามารถเลือกเมล็ดแต่ละชนิดได้</p>
 
 <div id="beanList"></div>
 
@@ -210,13 +212,33 @@ button{cursor:pointer}
 
 <div class="card">
 
-<h2>จัดการวัตถุดิบ</h2>
+<h2>🧺 จัดการวัตถุดิบ</h2>
 
-<p class="sub">กรอกราคาซื้อ ปริมาณในบรรจุภัณฑ์ และหน่วยที่ใช้</p>
+<p class="sub">เลือกประเภทต้นทุนและหน่วยของวัตถุดิบได้ตามการใช้งาน</p>
 
 <div id="itemList"></div>
 
-<button class="add" id="addItem">＋ เพิ่มวัตถุดิบอื่น</button>
+<button class="add" id="addItem">＋ เพิ่มวัตถุดิบ</button>
+
+</div>
+
+<div class="card">
+
+<h2>💾 สำรองและกู้คืนข้อมูล</h2>
+
+<p class="note">สำรองข้อมูลเป็นไฟล์ JSON เก็บไว้ก่อนแก้ไขแอปหรือเปลี่ยนอุปกรณ์</p>
+
+<div class="backup">
+
+<button class="primary" id="exportBtn">สำรองข้อมูล</button>
+
+<button class="secondary" id="importBtn">นำเข้าข้อมูล</button>
+
+</div>
+
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<p class="note">ข้อมูลที่บันทึกอัตโนมัติจะอยู่ในเบราว์เซอร์ของอุปกรณ์นี้ การสำรองข้อมูลช่วยย้ายข้อมูลไปอุปกรณ์อื่นได้</p>
 
 </div>
 
@@ -230,9 +252,9 @@ button{cursor:pointer}
 
 <div class="grid">
 
-<div class="field"><label>จำนวนแก้วที่ขายต่อวัน</label><input id="cups" type="number" value="50" min="0"></div>
+<div class="field"><label>จำนวนแก้วที่ขายต่อวัน</label><input id="cups" type="number" min="0" value="50"></div>
 
-<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell2" type="number" value="60" min="0"></div>
+<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell2" type="number" min="0" value="60"></div>
 
 </div>
 
@@ -248,7 +270,7 @@ button{cursor:pointer}
 
 </div>
 
-<p class="note">เป็นการประมาณจากจำนวนแก้วที่ขายได้ทุกวัน ยังไม่หักค่าใช้จ่ายประจำร้าน</p>
+<p class="note">เป็นการประมาณการ ยังไม่หักค่าใช้จ่ายประจำร้าน</p>
 
 </div>
 
@@ -258,9 +280,9 @@ button{cursor:pointer}
 
 <div class="card">
 
-<h2>☕ สูตรเครื่องดื่มของร้าน</h2>
+<h2>🥤 สูตรเครื่องดื่มของร้าน</h2>
 
-<p class="sub">สร้างสูตรแยกเป็นแก้ว เลือกเมล็ดกาแฟและวัตถุดิบ พร้อมคำนวณต้นทุนและกำไรอัตโนมัติ</p>
+<p class="sub">สร้างสูตรแยกเป็นแก้ว เลือกเมล็ดกาแฟและวัตถุดิบ พร้อมคำนวณต้นทุนอัตโนมัติ</p>
 
 <button class="primary" id="addRecipe">＋ สร้างเมนูเครื่องดื่มใหม่</button>
 
@@ -274,23 +296,31 @@ button{cursor:pointer}
 
 <script>
 
+const $=id=>document.getElementById(id);
+
+const money=n=>"฿"+(Number(n)||0).toFixed(2);
+
+const uid=()=>String(Date.now())+Math.random().toString(16).slice(2,8);
+
+const units=["กรัม","กิโลกรัม","ml","ลิตร","ชิ้น","เส้น","ชุด","ถุง","ขวด","แก้ว","แผ่น","ครั้ง"];
+
 let items=[
 
-{name:"นม",emoji:"🥛",price:99,pack:1000,usage:90,unit:"ml"},
+{name:"นม",emoji:"🥛",price:99,pack:1000,usage:90,unit:"ml",mode:"buy",id:uid(),image:""},
 
-{name:"แก้ว + ฝา",emoji:"🥤",price:180,pack:50,usage:1,unit:"ชุด"},
+{name:"แก้ว + ฝา",emoji:"🥤",price:180,pack:50,usage:1,unit:"ชุด",mode:"buy",id:uid(),image:""},
 
-{name:"หลอด",emoji:"🧋",price:45,pack:100,usage:1,unit:"เส้น"},
+{name:"หลอด",emoji:"🧋",price:45,pack:100,usage:1,unit:"เส้น",mode:"buy",id:uid(),image:""},
 
-{name:"ไซรัป",emoji:"🍯",price:35,pack:800,usage:15,unit:"ml"},
+{name:"ไซรัป",emoji:"🍯",price:35,pack:800,usage:15,unit:"ml",mode:"buy",id:uid(),image:""},
 
-{name:"น้ำตาล",emoji:"🍬",price:40,pack:1000,usage:10,unit:"กรัม"},
+{name:"น้ำตาล",emoji:"🍬",price:40,pack:1000,usage:10,unit:"กรัม",mode:"buy",id:uid(),image:""},
 
-{name:"ผงโกโก้",emoji:"🍫",price:120,pack:500,usage:15,unit:"กรัม"},
+{name:"ผงโกโก้",emoji:"🍫",price:120,pack:500,usage:15,unit:"กรัม",mode:"buy",id:uid(),image:""},
 
-{name:"ผงชา",emoji:"🍵",price:150,pack:500,usage:15,unit:"กรัม"},
+{name:"ผงชา",emoji:"🍵",price:150,pack:500,usage:15,unit:"กรัม",mode:"buy",id:uid(),image:""},
 
-{name:"น้ำแข็ง",emoji:"🧊",price:60,pack:5000,usage:200,unit:"กรัม"}
+{name:"น้ำแข็ง",emoji:"🧊",price:60,pack:5000,usage:200,unit:"กรัม",mode:"buy",id:uid(),image:""}
 
 ];
 
@@ -298,275 +328,477 @@ let beans=[{id:"bean-default",name:"เมล็ดกาแฟหลัก",pri
 
 let recipes=[];
 
-const $=id=>document.getElementById(id);
+function itemCost(x){
 
-const money=n=>"฿"+(Number(n)||0).toFixed(2);
+ if(x.mode==="free")return 0;
 
-const uid=()=>String(Date.now())+Math.random().toString(16).slice(2,7);
+ if(x.mode==="make")return Number(x.produceQty)>0?Number(x.produceCost||0)/Number(x.produceQty):0;
 
-function itemCost(x){return Number(x.pack)>0?Number(x.price)/Number(x.pack)*Number(x.usage):0}
+ return Number(x.pack)>0?Number(x.price||0)/Number(x.pack):0;
 
-function beanCost(x,qty){return Number(x.pack)>0?Number(x.price)/Number(x.pack)*Number(qty):0}
+}
+
+function usageCost(x,qty){
+
+ if(x.mode==="free")return 0;
+
+ return itemCost(x)*(Number(qty)||0);
+
+}
+
+function beanCost(x,qty){return Number(x.pack)>0?Number(x.price||0)/Number(x.pack)*(Number(qty)||0):0}
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 function saveData(){
 
-try{
+ try{
 
-const data={items,beans,recipes,beanPrice:$("beanPrice").value,beanPack:$("beanPack").value,dose:$("dose").value,sell:$("sell").value,cups:$("cups").value,sell2:$("sell2").value};
+ const data={version:2,items,beans,recipes,beanPrice:$("beanPrice").value,beanPack:$("beanPack").value,dose:$("dose").value,sell:$("sell").value,cups:$("cups").value,sell2:$("sell2").value};
 
-localStorage.setItem("coffeeCostData",JSON.stringify(data));
+ localStorage.setItem("coffeeCostData",JSON.stringify(data));
 
-$("saveStatus").textContent="✓ บันทึกข้อมูลแล้ว";
+ $("saveStatus").textContent="✓ บันทึกข้อมูลแล้ว";
 
-}catch(e){$("saveStatus").textContent="ไม่สามารถบันทึกข้อมูลได้"}
+ }catch(e){$("saveStatus").textContent="ไม่สามารถบันทึกได้ กรุณาสำรองข้อมูล"}
 
 }
 
 function loadData(){
 
-try{
+ try{
 
-const saved=localStorage.getItem("coffeeCostData");
+ const raw=localStorage.getItem("coffeeCostData");if(!raw)return;
 
-if(!saved)return;
+ const d=JSON.parse(raw);
 
-const d=JSON.parse(saved);
+ if(Array.isArray(d.items))items=d.items;
 
-if(Array.isArray(d.items))items=d.items;
+ if(Array.isArray(d.beans)&&d.beans.length)beans=d.beans;
 
-if(Array.isArray(d.beans)&&d.beans.length)beans=d.beans;
+ if(Array.isArray(d.recipes))recipes=d.recipes;
 
-if(Array.isArray(d.recipes))recipes=d.recipes;
+ ["beanPrice","beanPack","dose","sell","cups","sell2"].forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});
 
-["beanPrice","beanPack","dose","sell","cups","sell2"].forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});
-
-if(!Array.isArray(d.beans)||!d.beans.length){
-
-beans=[{id:"bean-default",name:"เมล็ดกาแฟหลัก",price:Number(d.beanPrice)||465,pack:Number(d.beanPack)||1000}];
+ }catch(e){alert("อ่านข้อมูลเดิมไม่สำเร็จ กรุณาอย่าบันทึกทับข้อมูลเดิม")}
 
 }
 
-}catch(e){console.log("โหลดข้อมูลเดิมไม่สำเร็จ")}
+function normalizeData(){
+
+ items.forEach(x=>{
+
+ if(!x.id)x.id=uid();
+
+ if(!x.mode)x.mode="buy";
+
+ if(!x.unit)x.unit="กรัม";
+
+ if(x.image===undefined)x.image="";
+
+ if(x.mode==="make"){x.produceCost=Number(x.produceCost||0);x.produceQty=Number(x.produceQty||0)}
+
+ });
+
+ beans.forEach(b=>{if(!b.id)b.id=uid()});
+
+ recipes.forEach(r=>{
+
+ if(!r.id)r.id=uid();if(!Array.isArray(r.lines))r.lines=[];
+
+ r.lines.forEach(l=>{
+
+ if(!l.key)return;
+
+ if(l.key.startsWith("item:")){
+
+ const old=l.key.slice(5),found=items.find(x=>x.id===old||x.name===old);
+
+ if(found)l.key="item:"+found.id;
+
+ }
+
+ });
+
+ });
+
+}
+
+function unitOptions(selected){
+
+ return units.map(u=>`<option value="${u}" ${u===selected?"selected":""}>${u}</option>`).join("");
+
+}
+
+function modeOptions(selected){
+
+ return `<option value="buy" ${selected==="buy"?"selected":""}>ซื้อสำเร็จรูป</option>
+
+ <option value="make" ${selected==="make"?"selected":""}>ผลิตเอง</option>
+
+ <option value="free" ${selected==="free"?"selected":""}>ไม่คิดต้นทุน</option>`;
 
 }
 
 function render(){
 
-$("itemList").innerHTML=items.map((x,i)=>`
+ $("itemList").innerHTML=items.map((x,i)=>`
 
-<div class="entry">
+ <div class="entry">
 
-<div class="entrytop"><strong>${x.emoji||"🧺"} ${x.name}</strong><button class="remove" onclick="removeItem(${i})">ลบ</button></div>
+ <div class="entrytop">
 
-<div class="grid">
+ <div class="itemhead">
 
-<div class="field"><label>ราคาซื้อ (บาท)</label><input type="number" min="0" value="${x.price}" onchange="updateItem(${i},'price',this.value)"></div>
+ ${x.image?`<img class="photo" src="${esc(x.image)}" alt="">`:`<div class="photo" style="display:grid;place-items:center;font-size:27px">${esc(x.emoji||"🧺")}</div>`}
 
-<div class="field"><label>ปริมาณในแพ็ก</label><input type="number" min="0" value="${x.pack}" onchange="updateItem(${i},'pack',this.value)"></div>
+ <div><strong>${esc(x.name)}</strong><br><span class="pill">${x.mode==="buy"?"ซื้อสำเร็จรูป":x.mode==="make"?"ผลิตเอง":"ไม่คิดต้นทุน"}</span></div>
 
-<div class="field"><label>ใช้ต่อแก้ว (${x.unit})</label><input type="number" min="0" step=".1" value="${x.usage}" onchange="updateItem(${i},'usage',this.value)"></div>
+ </div>
 
-</div>
+ <button class="remove" onclick="removeItem(${i})">ลบ</button>
 
-<div class="cost">ต้นทุนตามปริมาณที่ตั้งไว้ ${money(itemCost(x))}</div>
+ </div>
 
-</div>`).join("");
+ <div class="field"><label>ชื่อวัตถุดิบ</label><input value="${esc(x.name)}" onchange="updateItem(${i},'name',this.value)"></div>
 
-$("beanList").innerHTML=beans.map((b,i)=>`
+ <div class="grid">
 
-<div class="entry">
+ <div class="field"><label>ประเภทต้นทุน</label><select onchange="updateItem(${i},'mode',this.value)">${modeOptions(x.mode)}</select></div>
 
-<div class="entrytop"><strong>☕ ${b.name}</strong><button class="remove" onclick="removeBean(${i})">ลบ</button></div>
+ <div class="field"><label>หน่วยที่ใช้</label><select onchange="updateItem(${i},'unit',this.value)">${unitOptions(x.unit)}</select></div>
 
-<div class="field"><label>ชื่อเมล็ดกาแฟ</label><input value="${b.name}" onchange="updateBean(${i},'name',this.value)"></div>
+ </div>
 
-<div class="grid">
+ ${x.mode==="buy"?`
 
-<div class="field"><label>ราคาซื้อ (บาท)</label><input type="number" min="0" value="${b.price}" onchange="updateBean(${i},'price',this.value)"></div>
+ <div class="grid">
 
-<div class="field"><label>น้ำหนักในถุง (กรัม)</label><input type="number" min="1" value="${b.pack}" onchange="updateBean(${i},'pack',this.value)"></div>
+ <div class="field"><label>ราคาซื้อ (บาท)</label><input type="number" min="0" value="${Number(x.price)||0}" onchange="updateItem(${i},'price',this.value)"></div>
 
-</div>
+ <div class="field"><label>ปริมาณในแพ็ก (${esc(x.unit)})</label><input type="number" min="0" value="${Number(x.pack)||0}" onchange="updateItem(${i},'pack',this.value)"></div>
 
-<div class="cost">ราคาต่อกรัม ${money(Number(b.pack)>0?b.price/b.pack:0)}</div>
+ </div>
 
-</div>`).join("");
+ <div class="field"><label>ใช้ต่อแก้ว (${esc(x.unit)})</label><input type="number" min="0" step=".1" value="${Number(x.usage)||0}" onchange="updateItem(${i},'usage',this.value)"></div>
 
-$("costItems").innerHTML=items.map(x=>`
+ `:x.mode==="make"?`
 
-<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px">
+ <div class="grid">
 
-<span>${x.emoji||"🧺"} ${x.name}</span><b>${money(itemCost(x))}</b>
+ <div class="field"><label>ต้นทุนที่ใช้ผลิตทั้งหมด (บาท)</label><input type="number" min="0" value="${Number(x.produceCost)||0}" onchange="updateItem(${i},'produceCost',this.value)"></div>
 
-</div>`).join("");
+ <div class="field"><label>ผลิตได้ทั้งหมด (${esc(x.unit)})</label><input type="number" min="0" value="${Number(x.produceQty)||0}" onchange="updateItem(${i},'produceQty',this.value)"></div>
 
-calc();renderRecipes();
+ </div>
+
+ <div class="field"><label>ใช้ต่อแก้ว (${esc(x.unit)})</label><input type="number" min="0" step=".1" value="${Number(x.usage)||0}" onchange="updateItem(${i},'usage',this.value)"></div>
+
+ <p class="note">กรอกรวมต้นทุนการผลิต เช่น ค่าน้ำ ค่าไฟ ไส้กรอง หรือวัตถุดิบที่ใช้ผลิต</p>
+
+ `:`
+
+ <div class="field"><label>ปริมาณที่ใช้ต่อแก้ว (${esc(x.unit)})</label><input type="number" min="0" step=".1" value="${Number(x.usage)||0}" onchange="updateItem(${i},'usage',this.value)"></div>
+
+ <p class="note">ระบบจะบันทึกปริมาณ แต่ไม่นำมาคิดต้นทุน</p>
+
+ `}
+
+ <div class="field"><label>ลิงก์รูปภาพ (ไม่บังคับ)</label><input value="${esc(x.image||"")}" placeholder="https://..." onchange="updateItem(${i},'image',this.value)"></div>
+
+ <div class="cost">ต้นทุนต่อ ${esc(x.unit)}: ${money(itemCost(x))} | ต้นทุนตามปริมาณใช้: ${money(usageCost(x,x.usage))}</div>
+
+ </div>`).join("");
+
+ $("beanList").innerHTML=beans.map((b,i)=>`
+
+ <div class="entry">
+
+ <div class="entrytop"><strong>☕ ${esc(b.name)}</strong><button class="remove" onclick="removeBean(${i})">ลบ</button></div>
+
+ <div class="field"><label>ชื่อเมล็ดกาแฟ</label><input value="${esc(b.name)}" onchange="updateBean(${i},'name',this.value)"></div>
+
+ <div class="grid">
+
+ <div class="field"><label>ราคาซื้อ (บาท)</label><input type="number" min="0" value="${Number(b.price)||0}" onchange="updateBean(${i},'price',this.value)"></div>
+
+ <div class="field"><label>น้ำหนักในถุง (กรัม)</label><input type="number" min="1" value="${Number(b.pack)||0}" onchange="updateBean(${i},'pack',this.value)"></div>
+
+ </div><div class="cost">ราคาต่อกรัม ${money(Number(b.pack)>0?b.price/b.pack:0)}</div>
+
+ </div>`).join("");
+
+ $("costItems").innerHTML=items.map(x=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px"><span>${esc(x.emoji||"🧺")} ${esc(x.name)}</span><b>${money(usageCost(x,x.usage))}</b></div>`).join("");
+
+ calc();renderRecipes();
 
 }
 
-window.updateItem=(i,k,v)=>{items[i][k]=k==="name"?v:Math.max(0,Number(v)||0);render();saveData()};
+window.updateItem=(i,k,v)=>{
 
-window.removeItem=i=>{if(!confirm("ต้องการลบวัตถุดิบนี้ใช่ไหม?"))return;items.splice(i,1);render();saveData()};
+ const x=items[i];if(!x)return;
 
-window.updateBean=(i,k,v)=>{beans[i][k]=k==="name"?v:Math.max(0,Number(v)||0);render();saveData()};
+ if(k==="name"||k==="unit"||k==="mode"||k==="image")x[k]=v;
 
-window.removeBean=i=>{if(!confirm("ต้องการลบเมล็ดกาแฟนี้ใช่ไหม?"))return;beans.splice(i,1);render();saveData()};
+ else x[k]=Math.max(0,Number(v)||0);
+
+ render();saveData();
+
+};
+
+window.removeItem=i=>{
+
+ if(!confirm("ต้องการลบวัตถุดิบนี้ใช่ไหม?"))return;
+
+ items.splice(i,1);render();saveData();
+
+};
+
+window.updateBean=(i,k,v)=>{
+
+ if(!beans[i])return;
+
+ beans[i][k]=k==="name"?v:Math.max(0,Number(v)||0);
+
+ render();saveData();
+
+};
+
+window.removeBean=i=>{
+
+ if(!confirm("ต้องการลบเมล็ดกาแฟนี้ใช่ไหม?"))return;
+
+ beans.splice(i,1);render();saveData();
+
+};
 
 $("addItem").onclick=()=>{
 
-let name=prompt("ชื่อวัตถุดิบ เช่น ผงมัทฉะ");
+ const name=prompt("ชื่อวัตถุดิบ เช่น น้ำกรอง");
 
-if(name&&name.trim()){items.push({name:name.trim(),emoji:"🧺",price:0,pack:1,usage:0,unit:"กรัม"});render();saveData()}
+ if(!name||!name.trim())return;
+
+ items.push({id:uid(),name:name.trim(),emoji:"🧺",mode:"buy",price:0,pack:1,usage:0,unit:"กรัม",image:""});
+
+ render();saveData();
 
 };
 
 $("addBean").onclick=()=>{
 
-let name=prompt("ชื่อเมล็ดกาแฟ เช่น House Blend 420 บาท");
+ const name=prompt("ชื่อเมล็ดกาแฟ เช่น Brazil");
 
-if(name&&name.trim()){beans.push({id:uid(),name:name.trim(),price:0,pack:1000});render();saveData()}
+ if(!name||!name.trim())return;
+
+ beans.push({id:uid(),name:name.trim(),price:0,pack:1000});render();saveData();
 
 };
 
 function calc(){
 
-let bean=Number($("beanPack").value)>0?Number($("beanPrice").value)/Number($("beanPack").value)*Number($("dose").value):0;
+ const bean=Number($("beanPack").value)>0?Number($("beanPrice").value)/Number($("beanPack").value)*Number($("dose").value):0;
 
-let other=items.reduce((s,x)=>s+itemCost(x),0),total=bean+other,sell=Number($("sell").value)||0;
+ const other=items.reduce((s,x)=>s+usageCost(x,x.usage),0),total=bean+other,sell=Number($("sell").value)||0;
 
-$("beanCost").textContent=money(bean);$("otherCost").textContent=money(other);
+ $("beanCost").textContent=money(bean);$("otherCost").textContent=money(other);
 
-$("totalCost").textContent=money(total);$("totalBig").textContent=money(total);$("gross").textContent=money(sell-total);
+ $("totalCost").textContent=money(total);$("totalBig").textContent=money(total);$("gross").textContent=money(sell-total);
 
-let cups=Number($("cups").value)||0,sell2=Number($("sell2").value)||0;
+ const cups=Number($("cups").value)||0,sell2=Number($("sell2").value)||0;
 
-$("dailySales").textContent=money(cups*sell2);$("dailyCost").textContent=money(cups*total);
+ $("dailySales").textContent=money(cups*sell2);$("dailyCost").textContent=money(cups*total);
 
-$("dailyProfit").textContent=money(cups*(sell2-total));$("monthlyProfit").textContent=money(cups*(sell2-total)*30);
+ $("dailyProfit").textContent=money(cups*(sell2-total));$("monthlyProfit").textContent=money(cups*(sell2-total)*30);
 
 }
 
 function ingredientOptions(selected){
 
-let opts='<option value="">เลือกวัตถุดิบ</option>';
+ let opts='<option value="">เลือกวัตถุดิบ</option>';
 
-beans.forEach(b=>opts+=`<option value="bean:${b.id}" ${selected==="bean:"+b.id?"selected":""}>☕ ${b.name}</option>`);
+ beans.forEach(b=>opts+=`<option value="bean:${esc(b.id)}" ${selected==="bean:"+b.id?"selected":""}>☕ ${esc(b.name)} (กรัม)</option>`);
 
-items.forEach(x=>opts+=`<option value="item:${x.id||x.name}" ${selected==="item:"+(x.id||x.name)?"selected":""}>${x.emoji||"🧺"} ${x.name}</option>`);
+ items.forEach(x=>opts+=`<option value="item:${esc(x.id)}" ${selected==="item:"+x.id?"selected":""}>${esc(x.emoji||"🧺")} ${esc(x.name)} (${esc(x.unit)})</option>`);
 
-return opts;
+ return opts;
 
 }
 
 function getIngredient(key){
 
-if(!key)return null;
+ if(!key)return null;
 
-let [type,id]=key.split(":");
+ const [type,...rest]=key.split(":"),id=rest.join(":");
 
-if(type==="bean")return beans.find(x=>x.id===id)?{type:"bean",data:beans.find(x=>x.id===id)}:null;
+ if(type==="bean"){const b=beans.find(x=>x.id===id);return b?{type:"bean",data:b}:null}
 
-if(type==="item")return items.find(x=>(x.id||x.name)===id)?{type:"item",data:items.find(x=>(x.id||x.name)===id)}:null;
+ if(type==="item"){const x=items.find(x=>x.id===id);return x?{type:"item",data:x}:null}
 
-return null;
+ return null;
 
 }
 
 function lineCost(line){
 
-let found=getIngredient(line.key);
+ const found=getIngredient(line.key);if(!found)return 0;
 
-if(!found)return 0;
-
-return found.type==="bean"?beanCost(found.data,line.qty):itemCost({...found.data,usage:Number(line.qty)||0});
+ return found.type==="bean"?beanCost(found.data,line.qty):usageCost(found.data,line.qty);
 
 }
 
-function recipeCost(r){return r.lines.reduce((s,l)=>s+lineCost(l),0)}
+function recipeCost(r){return (r.lines||[]).reduce((s,l)=>s+lineCost(l),0)}
 
 function renderRecipes(){
 
-$("recipeList").innerHTML=recipes.map((r,i)=>`
+ $("recipeList").innerHTML=recipes.map((r,i)=>`
 
-<div class="recipe">
+ <div class="recipe">
 
-<div class="entrytop"><strong>🥤 ${r.name}</strong><button class="remove" onclick="deleteRecipe(${i})">ลบเมนู</button></div>
+ <div class="entrytop"><strong>🥤 ${esc(r.name)}</strong><button class="remove" onclick="deleteRecipe(${i})">ลบเมนู</button></div>
 
-<div class="field"><label>ชื่อเมนู</label><input value="${r.name}" onchange="editRecipe(${i},'name',this.value)"></div>
+ <div class="field"><label>ชื่อเมนู</label><input value="${esc(r.name)}" onchange="editRecipe(${i},'name',this.value)"></div>
 
-<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input type="number" min="0" value="${r.sell||0}" onchange="editRecipe(${i},'sell',this.value)"></div>
+ <div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input type="number" min="0" value="${Number(r.sell)||0}" onchange="editRecipe(${i},'sell',this.value)"></div>
 
-<strong style="font-size:13px">วัตถุดิบในสูตร</strong>
+ <div class="field"><label>ลิงก์รูปภาพเมนู (ไม่บังคับ)</label><input value="${esc(r.image||"")}" placeholder="https://..." onchange="editRecipe(${i},'image',this.value)"></div>
 
-${r.lines.map((l,j)=>`
+ ${r.image?`<img src="${esc(r.image)}" class="photo" alt="รูปเมนู">`:""}
 
-<div class="recipe-line">
+ <strong style="font-size:13px">วัตถุดิบในสูตร</strong>
 
-<select onchange="editLine(${i},${j},'key',this.value)">${ingredientOptions(l.key)}</select>
+ ${(r.lines||[]).map((l,j)=>`
 
-<input type="number" min="0" step=".1" placeholder="ปริมาณ" value="${l.qty}" onchange="editLine(${i},${j},'qty',this.value)">
+ <div class="recipe-line">
 
-<span class="linecost">${money(lineCost(l))}</span>
+ <select onchange="editLine(${i},${j},'key',this.value)">${ingredientOptions(l.key)}</select>
 
-<button class="smallbtn" onclick="deleteLine(${i},${j})">×</button>
+ <input type="number" min="0" step=".1" placeholder="ปริมาณ" value="${Number(l.qty)||0}" onchange="editLine(${i},${j},'qty',this.value)">
 
-</div>`).join("")}
+ <button class="smallbtn" onclick="deleteLine(${i},${j})">×</button>
 
-<button class="add" onclick="addLine(${i})">＋ เพิ่มวัตถุดิบในสูตร</button>
+ </div><div class="linecost">ต้นทุนรายการนี้ ${money(lineCost(l))}</div>
 
-<div class="recipe-total">
+ `).join("")}
 
-<div style="display:flex;justify-content:space-between"><span>ต้นทุนต่อแก้ว</span><b>${money(recipeCost(r))}</b></div>
+ <button class="add" onclick="addLine(${i})">＋ เพิ่มวัตถุดิบในสูตร</button>
 
-<div style="display:flex;justify-content:space-between;margin-top:7px"><span>กำไรขั้นต้นต่อแก้ว</span><b>${money((Number(r.sell)||0)-recipeCost(r))}</b></div>
+ <div class="recipe-total">
 
-<div style="display:flex;justify-content:space-between;margin-top:7px"><span>ราคาขาย</span><b>${money(r.sell)}</b></div>
+ <div style="display:flex;justify-content:space-between"><span>ต้นทุนต่อแก้ว</span><b>${money(recipeCost(r))}</b></div>
 
-</div>
+ <div style="display:flex;justify-content:space-between;margin-top:7px"><span>กำไรขั้นต้นต่อแก้ว</span><b>${money((Number(r.sell)||0)-recipeCost(r))}</b></div>
 
-</div>`).join("");
+ <div style="display:flex;justify-content:space-between;margin-top:7px"><span>ราคาขาย</span><b>${money(r.sell)}</b></div>
 
-if(!recipes.length)$("recipeList").innerHTML='<p class="note">ยังไม่มีสูตรเครื่องดื่ม กดปุ่มด้านบนเพื่อสร้างเมนูแรกของคุณ</p>';
+ </div></div>`).join("");
+
+ if(!recipes.length)$("recipeList").innerHTML='<p class="note">ยังไม่มีสูตรเครื่องดื่ม กดปุ่มด้านบนเพื่อสร้างเมนูแรก</p>';
 
 }
 
 $("addRecipe").onclick=()=>{
 
-let name=prompt("ตั้งชื่อเมนู เช่น อเมริกาโน่เย็น");
+ const name=prompt("ตั้งชื่อเมนู เช่น อเมริกาโน่เย็น");
 
-if(name&&name.trim()){recipes.push({id:uid(),name:name.trim(),sell:0,lines:[]});renderRecipes();saveData()}
+ if(!name||!name.trim())return;
+
+ recipes.push({id:uid(),name:name.trim(),sell:0,image:"",lines:[]});renderRecipes();saveData();
 
 };
 
-window.editRecipe=(i,k,v)=>{recipes[i][k]=k==="name"?v:Math.max(0,Number(v)||0);renderRecipes();saveData()};
+window.editRecipe=(i,k,v)=>{
 
-window.editLine=(i,j,k,v)=>{recipes[i].lines[j][k]=k==="qty"?Math.max(0,Number(v)||0):v;renderRecipes();saveData()};
+ if(!recipes[i])return;
+
+ recipes[i][k]=k==="sell"?Math.max(0,Number(v)||0):v;
+
+ renderRecipes();saveData();
+
+};
+
+window.editLine=(i,j,k,v)=>{
+
+ if(!recipes[i]||!recipes[i].lines[j])return;
+
+ recipes[i].lines[j][k]=k==="qty"?Math.max(0,Number(v)||0):v;
+
+ renderRecipes();saveData();
+
+};
 
 window.addLine=i=>{recipes[i].lines.push({key:"",qty:0});renderRecipes();saveData()};
 
 window.deleteLine=(i,j)=>{recipes[i].lines.splice(j,1);renderRecipes();saveData()};
 
-window.deleteRecipe=i=>{if(!confirm("ต้องการลบเมนูนี้ใช่ไหม?"))return;recipes.splice(i,1);renderRecipes();saveData()};
+window.deleteRecipe=i=>{
+
+ if(!confirm("ต้องการลบเมนูนี้ใช่ไหม?"))return;
+
+ recipes.splice(i,1);renderRecipes();saveData();
+
+};
+
+function exportData(){
+
+ const data={version:2,items,beans,recipes,beanPrice:$("beanPrice").value,beanPack:$("beanPack").value,dose:$("dose").value,sell:$("sell").value,cups:$("cups").value,sell2:$("sell2").value};
+
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+
+ a.href=url;a.download="coffee-cost-backup.json";a.click();URL.revokeObjectURL(url);
+
+}
+
+$("exportBtn").onclick=exportData;
+
+$("importBtn").onclick=()=>$("importFile").click();
+
+$("importFile").onchange=async e=>{
+
+ const file=e.target.files[0];if(!file)return;
+
+ try{
+
+ const d=JSON.parse(await file.text());
+
+ if(!Array.isArray(d.items)||!Array.isArray(d.beans)||!Array.isArray(d.recipes))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");
+
+ if(!confirm("การนำเข้าจะเขียนทับข้อมูลปัจจุบัน ต้องการดำเนินการต่อหรือไม่?"))return;
+
+ items=d.items;beans=d.beans;recipes=d.recipes;
+
+ ["beanPrice","beanPack","dose","sell","cups","sell2"].forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});
+
+ normalizeData();render();saveData();alert("นำเข้าข้อมูลเรียบร้อยแล้ว");
+
+ }catch(err){alert("นำเข้าไม่สำเร็จ กรุณาตรวจสอบไฟล์สำรอง")}
+
+ e.target.value="";
+
+};
 
 document.querySelectorAll("input").forEach(el=>{
 
-el.addEventListener("input",()=>{calc();saveData()});
+ if(el.type==="file")return;
 
-el.addEventListener("change",()=>{calc();saveData()});
+ el.addEventListener("input",()=>{calc();saveData()});
+
+ el.addEventListener("change",()=>{calc();saveData()});
 
 });
 
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
 
-document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));
 
-document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));
 
 });
 
 loadData();
 
-items.forEach(x=>{if(!x.id)x.id=uid()});
+normalizeData();
 
 render();
 
