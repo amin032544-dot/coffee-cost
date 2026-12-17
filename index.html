@@ -64,6 +64,23 @@ button{cursor:pointer}
 .recipe-line{grid-template-columns:minmax(0,1fr) 55px 34px 52px 28px;gap:3px}
 .recipe-line select,.recipe-line input{font-size:11px;padding:7px}
 }
+
+/* Mobile layout repair: keep every screen inside the iPhone viewport */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+main{width:100%;max-width:760px;min-width:0}
+.tabs{width:100%;grid-template-columns:repeat(5,minmax(0,1fr));min-width:0;gap:4px}
+.tab{min-width:0;width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
+.panel,.card,.grid,.field,.entry{min-width:0;max-width:100%}
+.grid>*{min-width:0}
+input,select,button{max-width:100%;min-width:0}
+.recipe-line{min-width:0;max-width:100%}
+@media(max-width:430px){
+  main{padding:10px}
+  .tabs{gap:4px}
+  .tab{font-size:10px;padding:9px 2px;border-radius:9px}
+  .card{padding:13px}
+}
+
 </style>
 </head>
 <body>
@@ -73,11 +90,11 @@ button{cursor:pointer}
 </header>
 <main>
 <div class="tabs">
-<button class="tab active" data-tab="cost">ต้นทุนต่อแก้ว</button>
-<button class="tab" data-tab="items">วัตถุดิบ</button>
-<button class="tab" data-tab="profit">คำนวณกำไร</button>
-<button class="tab" data-tab="recipes">สูตรเครื่องดื่ม</button>
-<button class="tab" data-tab="electricity">⚡ ค่าไฟฟ้า</button>
+<button type="button" class="tab active" data-tab="cost">ต้นทุนต่อแก้ว</button>
+<button type="button" class="tab" data-tab="items">วัตถุดิบ</button>
+<button type="button" class="tab" data-tab="profit">คำนวณกำไร</button>
+<button type="button" class="tab" data-tab="recipes">สูตรเครื่องดื่ม</button>
+<button type="button" class="tab" data-tab="electricity">⚡ ค่าไฟฟ้า</button>
 </div>
 
 <section id="cost" class="panel active">
@@ -160,13 +177,14 @@ button{cursor:pointer}
 <div class="field"><label>ชื่อเครื่องใช้ไฟฟ้า</label><input id="applianceName" placeholder="เช่น เครื่องชงกาแฟ"></div>
 <div class="grid">
 <div class="field"><label>กำลังไฟ (W)</label><input id="applianceW" type="number" min="0" placeholder="เช่น 3000"></div>
-<div class="field"><label>แรงดันไฟฟ้า (V)</label><input id="applianceV" type="text" inputmode="text" placeholder="เช่น 220-240"><small class="note">ช่วงแรงดันไฟฟ้าที่เครื่องรองรับตามป้ายระบุ เช่น 220-240 V</small></div>
-<div class="field"><label>กระแสไฟฟ้า (A) — คำนวณอัตโนมัติ</label><input id="applianceA" type="text" placeholder="คำนวณจาก W ÷ V" readonly><small class="note">ค่ากระแสไฟโดยประมาณ คำนวณจากช่วงแรงดันที่กรอก</small></div>
-<div class="field"><label>ความถี่ (Hz)</label><input id="applianceHz" type="text" inputmode="text" placeholder="เช่น 50-60"><small class="note">ความถี่ไฟฟ้าที่เครื่องรองรับตามป้ายระบุ เช่น 50-60 Hz</small></div>
+<div class="field"><label>ช่วงแรงดันตามป้ายเครื่อง</label><select id="applianceVoltageRange"><option value="220–240 V" selected>220–240 V</option><option value="220 V">220 V</option><option value="230 V">230 V</option><option value="240 V">240 V</option></select><p class="note">เครื่องใช้ไฟฟ้ารุ่นนี้รองรับแรงดันไฟฟ้าตั้งแต่ 220 ถึง 240 โวลต์ สามารถใช้งานกับระบบไฟบ้านในประเทศไทยได้ตามปกติ หากระบบไฟอยู่ในช่วงที่เครื่องรองรับ</p></div>
+<div class="field"><label>แรงดันที่ใช้คำนวณ (V)</label><input id="applianceV" type="number" min="1" value="220" placeholder="เช่น 220"><p class="note">ใช้ตัวเลขนี้คำนวณกระแสไฟฟ้า A โดยประมาณ (กำลังไฟ W ÷ แรงดัน V)</p></div>
+<div class="field"><label>กระแสไฟฟ้า (A) — คำนวณอัตโนมัติ</label><input id="applianceA" type="number" min="0" step="0.01" placeholder="คำนวณจาก W ÷ V" readonly><p class="note">แสดงปริมาณกระแสไฟฟ้าที่เครื่องใช้ขณะทำงาน คำนวณเป็นค่าโดยประมาณจากกำลังไฟ (W) ÷ แรงดันไฟฟ้า (V) ค่าอาจแตกต่างจากการใช้งานจริงตามลักษณะของเครื่อง</p></div>
+<div class="field"><label>ความถี่ตามป้ายเครื่อง</label><select id="applianceHz"><option value="50–60 Hz" selected>50–60 Hz</option><option value="50 Hz">50 Hz</option><option value="60 Hz">60 Hz</option></select><p class="note">หากป้ายเครื่องระบุ 50–60Hz หมายถึงความถี่ไฟฟ้าที่เครื่องรองรับ โดยประเทศไทยใช้ความถี่ 50Hz ซึ่งอยู่ในช่วงที่เครื่องรองรับ</p></div>
 <div class="field"><label>จำนวนเครื่อง</label><input id="applianceQty" type="number" min="1" value="1"></div>
 <div class="field"><label>ใช้งานกี่ชั่วโมง/วัน</label><input id="applianceHours" type="number" min="0" max="24" step="0.5" placeholder="เช่น 8"></div>
 </div>
-<p class="note" id="currentHint">กรอกกำลังไฟ W และแรงดันไฟ V ระบบจะคำนวณกระแสไฟ A ให้อัตโนมัติ (A = W ÷ V)</p>
+
 <button class="primary" id="addAppliance">＋ เพิ่มเครื่องใช้ไฟฟ้า</button>
 <p class="note">กรอกกำลังไฟ W เพื่อคำนวณค่าไฟ ส่วน V, A และ Hz เป็นข้อมูลประกอบของเครื่อง</p>
 </div>
@@ -176,6 +194,7 @@ button{cursor:pointer}
 <div class="metric"><small>ประเภทเครื่อง</small><b id="applianceTypes">0</b></div>
 <div class="metric"><small>จำนวนเครื่องทั้งหมด</small><b id="applianceTotalQty">0</b></div>
 </div>
+<button class="add" type="button" id="refreshElectricityButton" onclick="refreshElectricityData(this)">↻ รีเฟรชข้อมูล</button>
 <div id="applianceList"></div>
 </div>
 </section>
@@ -203,6 +222,18 @@ let selectedPhotoItem=null;
 const $=id=>document.getElementById(id);
 const money=n=>"฿"+(Number(n)||0).toFixed(2);
 const uid=()=>String(Date.now())+Math.random().toString(16).slice(2,7);
+// เมนูแท็บ: ผูกเหตุการณ์ตั้งแต่ต้น เพื่อให้กดเปลี่ยนหน้าได้แม้ส่วนคำนวณมีปัญหา
+document.addEventListener("click",event=>{
+ const path=typeof event.composedPath==="function"?event.composedPath():[];
+ const tab=event.target.closest?.(".tab[data-tab]")||path.find(node=>node?.matches?.(".tab[data-tab]"));
+ if(!tab)return;
+ event.preventDefault();
+ const target=$(tab.dataset.tab);
+ if(!target)return;
+ document.querySelectorAll(".tab[data-tab]").forEach(t=>t.classList.toggle("active",t===tab));
+ document.querySelectorAll(".panel").forEach(panel=>panel.classList.toggle("active",panel===target));
+ window.scrollTo({top:0,behavior:"auto"});
+},true);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const units=["ml","กรัม","ชิ้น","เส้น","ชุด","แก้ว","ถุง","ขวด","ลิตร"];
 
@@ -282,22 +313,9 @@ let appliances=[];
 let electricityRate=4.50;
 function saveElectricityData(){try{localStorage.setItem("coffeeElectricityData",JSON.stringify({appliances,electricityRate}));}catch(e){console.log("บันทึกข้อมูลค่าไฟไม่สำเร็จ",e);}}
 function loadElectricityData(){try{const saved=localStorage.getItem("coffeeElectricityData");if(saved){const data=JSON.parse(saved);if(Array.isArray(data.appliances))appliances=data.appliances;if(data.electricityRate!==undefined)electricityRate=Math.max(0,Number(data.electricityRate)||0);}}catch(e){console.log("โหลดข้อมูลค่าไฟไม่สำเร็จ",e);}$("electricRateInput").value=electricityRate;}
-function parseElectricalRange(value){
-const nums=String(value??"").trim().replace(/[–—]/g,"-").match(/\d+(?:\.\d+)?/g);
-if(!nums||!nums.length)return null;
-const a=Number(nums[0]),b=nums.length>1?Number(nums[1]):a;
-if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<=0)return null;
-return {min:Math.min(a,b),max:Math.max(a,b),isRange:nums.length>1&&a!==b};
-}
-function currentFromRange(watts,voltageText){
-const range=parseElectricalRange(voltageText);
-if(!(Number(watts)>0)||!range)return "";
-const low=(Number(watts)/range.max).toFixed(2),high=(Number(watts)/range.min).toFixed(2);
-return range.isRange?`${low}–${high} A`:`${low} A`;
-}
 function updateCurrentPreview(){
-const w=Number($("applianceW").value);
-$("applianceA").value=currentFromRange(w,$("applianceV").value);
+const w=Number($("applianceW").value),v=Number($("applianceV").value);
+$("applianceA").value=($("applianceW").value!==""&&$("applianceV").value!==""&&w>0&&v>0)?(w/v).toFixed(2):"";
 }
 ["applianceW","applianceV"].forEach(id=>$(id).addEventListener("input",updateCurrentPreview));
 function renderElectricity(){
@@ -308,16 +326,16 @@ $("applianceTotalQty").textContent=totalQty;
 $("applianceList").innerHTML=appliances.map((x,i)=>{
 const watts=Math.max(0,Number(x.watts)||0),qty=Math.max(1,Number(x.qty)||1),hours=Math.max(0,Math.min(24,Number(x.hours)||0));
 const hourly=watts/1000*qty*rate, daily=hourly*hours, monthly=daily*30, yearly=daily*365;
-const voltageText=x.voltsText??x.volts??"",hzText=x.hzText??x.hz??"";
-const amps=currentFromRange(watts,voltageText)||(Number(x.amps)>0?`${Number(x.amps).toFixed(2)} A`:"—");
+const amps=(watts>0&&Number(x.volts)>0)?(watts/Number(x.volts)).toFixed(2):(Number(x.amps)||0).toFixed(2);
 return `<div class="entry">
 <div class="entrytop"><strong>⚡ ${safe(x.name)}</strong><button class="remove" onclick="deleteAppliance(${i})">ลบ</button></div>
 <div class="grid">
 <div class="field"><label>ชื่อเครื่อง</label><input value="${safe(x.name)}" onchange="updateAppliance(${i},'name',this.value)"></div>
 <div class="field"><label>กำลังไฟ (W)</label><input type="number" min="0" value="${watts}" onchange="updateAppliance(${i},'watts',this.value)"></div>
-<div class="field"><label>แรงดันไฟฟ้า (V)</label><input type="text" value="${safe(String(voltageText))}" placeholder="เช่น 220-240" onchange="updateAppliance(${i},'voltsText',this.value)"><small class="note">ช่วงแรงดันที่เครื่องรองรับตามป้ายระบุ</small></div>
-<div class="field"><label>กระแสไฟฟ้า (A)</label><input value="${amps}" readonly><small class="note">คำนวณโดยประมาณจาก W ÷ V</small></div>
-<div class="field"><label>ความถี่ (Hz)</label><input type="text" value="${safe(String(hzText))}" placeholder="เช่น 50-60" onchange="updateAppliance(${i},'hzText',this.value)"><small class="note">ช่วงความถี่ที่เครื่องรองรับตามป้ายระบุ</small></div>
+<div class="field"><label>ช่วงแรงดันตามป้ายเครื่อง</label><select onchange="updateAppliance(${i},'voltageRange',this.value)"><option value="220–240 V" ${(!x.voltageRange||x.voltageRange==='220–240 V')?'selected':''}>220–240 V</option><option value="220 V" ${x.voltageRange==='220 V'?'selected':''}>220 V</option><option value="230 V" ${x.voltageRange==='230 V'?'selected':''}>230 V</option><option value="240 V" ${x.voltageRange==='240 V'?'selected':''}>240 V</option></select><p class="note">รองรับแรงดัน 220 ถึง 240 โวลต์ หากระบบไฟอยู่ในช่วงนี้สามารถใช้งานได้ตามปกติ</p></div>
+<div class="field"><label>แรงดันที่ใช้คำนวณ (V)</label><input type="number" min="1" value="${Number(x.volts)||220}" onchange="updateAppliance(${i},'volts',this.value)"><p class="note">ใช้คำนวณกระแสไฟ A โดยประมาณ (W ÷ V)</p></div>
+<div class="field"><label>กระแสไฟฟ้า (A)</label><input value="${amps}" readonly><p class="note">แสดงค่ากระแสไฟฟ้าโดยประมาณ คำนวณจากกำลังไฟ (W) ÷ แรงดันไฟฟ้า (V) ค่าอาจแตกต่างจากการใช้งานจริง</p></div>
+<div class="field"><label>ความถี่ตามป้ายเครื่อง</label><select onchange="updateAppliance(${i},'hzRange',this.value)"><option value="50–60 Hz" ${(!x.hzRange||x.hzRange==='50–60 Hz')?'selected':''}>50–60 Hz</option><option value="50 Hz" ${x.hzRange==='50 Hz'?'selected':''}>50 Hz</option><option value="60 Hz" ${x.hzRange==='60 Hz'?'selected':''}>60 Hz</option></select><p class="note">ประเทศไทยใช้ความถี่ 50Hz ซึ่งอยู่ในช่วงที่เครื่องรองรับ</p></div>
 <div class="field"><label>จำนวนเครื่อง</label><input type="number" min="1" value="${qty}" onchange="updateAppliance(${i},'qty',this.value)"></div>
 <div class="field"><label>ชั่วโมงใช้งาน/วัน</label><input type="number" min="0" max="24" step="0.5" value="${hours}" onchange="updateAppliance(${i},'hours',this.value)"></div>
 </div>
@@ -332,21 +350,21 @@ return `<div class="entry">
 if(!appliances.length)$("applianceList").innerHTML='<p class="note">ยังไม่มีเครื่องใช้ไฟฟ้า กรอกข้อมูลด้านบนแล้วกดเพิ่มเครื่องใช้ไฟฟ้า</p>';
 }
 $("addAppliance").onclick=()=>{
-const name=$("applianceName").value.trim(),watts=Number($("applianceW").value),voltsText=$("applianceV").value.trim(),hzText=$("applianceHz").value.trim(),hours=Number($("applianceHours").value),qty=Number($("applianceQty").value);
+const name=$("applianceName").value.trim(),watts=Number($("applianceW").value),volts=Number($("applianceV").value),hours=Number($("applianceHours").value),qty=Number($("applianceQty").value);
 if(!name){alert("กรุณากรอกชื่อเครื่องใช้ไฟฟ้า");return;}
 if($("applianceW").value===""||!Number.isFinite(watts)||watts<=0){alert("กรุณากรอกกำลังไฟ W ให้ถูกต้อง");return;}
 if($("applianceHours").value===""||!Number.isFinite(hours)||hours<0||hours>24){alert("กรุณากรอกชั่วโมงใช้งานระหว่าง 0 ถึง 24 ชั่วโมง");return;}
 if(!Number.isFinite(qty)||qty<1){alert("จำนวนเครื่องต้องไม่น้อยกว่า 1");return;}
-const voltageRange=parseElectricalRange(voltsText);
-appliances.push({id:uid(),name,watts,voltsText,volts:voltageRange&&!voltageRange.isRange?voltageRange.min:0,amps:0,hzText,qty,hours});
-["applianceName","applianceW","applianceV","applianceA","applianceHz","applianceHours"].forEach(id=>$(id).value="");$("applianceQty").value=1;
+appliances.push({id:uid(),name,watts,volts:Math.max(1,volts||220),voltageRange:$("applianceVoltageRange").value,amps:(watts>0&&(volts||220)>0)?watts/(volts||220):0,hz:0,hzRange:$("applianceHz").value,qty,hours});
+["applianceName","applianceW","applianceA","applianceHours"].forEach(id=>$(id).value="");$("applianceV").value=220;$("applianceVoltageRange").value="220–240 V";$("applianceHz").value="50–60 Hz";$("applianceQty").value=1;
 renderElectricity();saveElectricityData();
 };
+window.refreshElectricityData=button=>{renderElectricity();saveElectricityData();if(button){button.textContent="✓ อัปเดตแล้ว";button.disabled=true;setTimeout(()=>{if(button.isConnected){button.textContent="↻ รีเฟรชข้อมูล";button.disabled=false;}},1400);}};
 window.updateAppliance=(i,key,value)=>{
 if(!appliances[i])return;
-if(key==="name"||key==="voltsText"||key==="hzText")appliances[i][key]=value;
+if(key==="name"||key==="voltageRange"||key==="hzRange")appliances[i][key]=value;
 else{let number=Number(value);if(!Number.isFinite(number)||number<0)number=0;if(key==="qty")number=Math.max(1,number);if(key==="hours")number=Math.min(24,number);appliances[i][key]=number;}
-if(key==="watts"||key==="voltsText"||key==="volts"){const w=Number(appliances[i].watts)||0;appliances[i].amps=0;}
+if(key==="watts"||key==="volts"){const w=Number(appliances[i].watts)||0,v=Number(appliances[i].volts)||0;appliances[i].amps=w>0&&v>0?w/v:0;}
 renderElectricity();saveElectricityData();
 };
 window.deleteAppliance=i=>{if(!confirm("ต้องการลบเครื่องใช้ไฟฟ้านี้ใช่ไหม?"))return;appliances.splice(i,1);renderElectricity();saveElectricityData();};
@@ -356,7 +374,7 @@ document.querySelectorAll("input:not([type=file])").forEach(el=>{
 el.addEventListener("input",()=>{if(el.id!=="electricRateInput"&&!["applianceW","applianceV","applianceA"].includes(el.id)){calc();saveData();}});
 el.addEventListener("change",()=>{if(el.id!=="electricRateInput"&&!["applianceW","applianceV","applianceA"].includes(el.id)){calc();saveData();}});
 });
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));});
+
 async function startApp(){
 loadData();loadElectricityData();prepareProductionItems();items.forEach(x=>{if(!x.id)x.id=uid();if(!x.unit)x.unit="กรัม";});beans.forEach(x=>{if(!x.id)x.id=uid();});
 try{await openPhotoDB();}catch(e){console.log("ระบบรูปภาพยังไม่พร้อม",e);}
