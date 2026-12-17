@@ -1,209 +1,386 @@
 <!DOCTYPE html>
-
 <html lang="th">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="theme-color" content="#211b18">
-
 <title>Coffee Cost</title>
-
 <style>
-
 :root{--ink:#241d19;--muted:#766b63;--cream:#faf7f2;--card:#fff;--accent:#8b5738;--line:#e9e0d7;--green:#26734d}
-
 *{box-sizing:border-box}
-
 body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-
 header{background:#211b18;color:white;padding:22px 18px 18px}
-
 header h1{margin:0;font-size:24px}
-
 header p{margin:6px 0 0;color:#d7c9bd;font-size:13px}
-
 main{max-width:760px;margin:auto;padding:14px}
-
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:sticky;top:0;background:var(--cream);padding:8px 0;z-index:2}
-
 .tab{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 3px;font-weight:700;color:var(--muted);font-size:12px}
-
 .tab.active{background:var(--accent);color:white;border-color:var(--accent)}
-
 .panel{display:none}.panel.active{display:block}
-
 .card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #38200b08}
-
 h2{font-size:18px;margin:3px 0 12px}
-
 .sub,.note{font-size:12px;color:var(--muted);line-height:1.5}
-
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
 .field{margin:9px 0}
-
 label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
-
 input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:white;color:var(--ink);min-width:0}
-
 input[readonly]{background:#f7f1eb;color:var(--green);font-weight:700}
-
 button{cursor:pointer}
-
 .add,.primary{width:100%;border:1px dashed var(--accent);background:#fff8f1;color:var(--accent);padding:12px;border-radius:12px;font-weight:700;margin-top:10px}
-
 .primary{background:var(--accent);color:white;border:0}
-
 .remove{border:0;background:#f7eeee;color:#a33;border-radius:8px;padding:7px 9px}
-
 .summary{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-
 .metric{background:#f7f1eb;border-radius:12px;padding:12px}
-
 .metric small{color:var(--muted);display:block;font-size:12px}
-
 .metric b{font-size:20px}
-
 .big{background:#211b18;color:white;padding:17px;border-radius:15px;margin-top:12px}
-
 .big small{color:#d7c9bd}.big b{display:block;font-size:29px;margin-top:4px}
-
 .saved{font-size:12px;color:var(--green);margin-top:10px}
-
 .entry{border-bottom:1px solid var(--line);padding:12px 0}
-
 .entry:last-child{border:0}
-
 .entrytop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-
 .entrytop strong{font-size:14px}
-
 .cost{font-weight:700;color:var(--green);font-size:13px;margin-top:7px}
-
 .recipe{border:1px solid var(--line);border-radius:13px;padding:12px;margin:12px 0;background:#fff}
-
 .recipe-line{display:grid;grid-template-columns:minmax(0,1fr) 65px 38px 60px 30px;gap:4px;align-items:center;margin:8px 0}
-
 .recipe-line select,.recipe-line input{padding:8px;font-size:12px}
-
 .linecost{font-size:11px;color:var(--green);font-weight:700}
-
 .smallbtn{border:0;border-radius:8px;padding:8px;background:#f7eeee;color:#a33}
-
 .photo-row{display:flex;align-items:center;gap:12px;margin:10px 0}
-
 .photo-preview{width:76px;height:76px;object-fit:cover;border-radius:12px;background:#f3eee8;border:1px solid var(--line);flex-shrink:0}
-
 .photo-placeholder{width:76px;height:76px;border-radius:12px;background:#f3eee8;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
-
 .photo-actions{flex:1;min-width:0}
-
 .photo-btn{border:1px solid var(--line);background:#fff8f1;color:var(--accent);padding:9px 12px;border-radius:9px;font-weight:700;font-size:12px}
-
 .clear-photo{border:0;background:none;color:#a33;font-size:12px;padding:8px 4px}
-
 .unit-label{text-align:center;font-size:11px;color:var(--muted)}
-
 .mode-box{background:#faf7f2;border:1px solid var(--line);border-radius:12px;padding:11px;margin:12px 0}
-
 .mode-box label{font-weight:700;color:var(--ink)}
-
 .mode-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px}
-
 .appliance-summary{background:#f7f1eb;border-radius:12px;padding:12px;margin-top:12px}
-
 .appliance-summary .summary-line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px}
-
 .appliance-summary strong{color:var(--green)}
-
 @media(max-width:430px){
-
 .tab{font-size:10px;padding:10px 1px}
-
 .recipe-line{grid-template-columns:minmax(0,1fr) 55px 34px 52px 28px;gap:3px}
-
 .recipe-line select,.recipe-line input{font-size:11px;padding:7px}
+}
 
+/* Mobile layout repair: keep every screen inside the iPhone viewport */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+main{width:100%;max-width:760px;min-width:0}
+.tabs{width:100%;grid-template-columns:repeat(5,minmax(0,1fr));min-width:0;gap:4px}
+.tab{min-width:0;width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.25}
+.panel,.card,.grid,.field,.entry{min-width:0;max-width:100%}
+.grid>*{min-width:0}
+input,select,button{max-width:100%;min-width:0}
+.recipe-line{min-width:0;max-width:100%}
+@media(max-width:430px){
+  main{padding:10px}
+  .tabs{gap:4px}
+  .tab{font-size:10px;padding:9px 2px;border-radius:9px}
+  .card{padding:13px}
 }
 
 </style>
-
 </head>
-
 <body>
-
 <header>
-
 <h1>☕ Coffee Cost</h1>
-
 <p>คำนวณต้นทุน วัตถุดิบ สูตรเครื่องดื่ม กำไร และค่าไฟฟ้าของร้านกาแฟ</p>
-
 </header>
-
 <main>
-
 <div class="tabs">
-
 <button type="button" class="tab active" data-tab="cost">ต้นทุนต่อแก้ว</button>
-
 <button type="button" class="tab" data-tab="items">วัตถุดิบ</button>
-
 <button type="button" class="tab" data-tab="profit">คำนวณกำไร</button>
-
 <button type="button" class="tab" data-tab="recipes">สูตรเครื่องดื่ม</button>
-
 <button type="button" class="tab" data-tab="electricity">⚡ ค่าไฟฟ้า</button>
-
 </div>
 
 <section id="cost" class="panel active">
-
 <div class="card">
-
 <h2>ต้นทุนเมล็ดกาแฟ</h2>
-
 <div class="grid">
-
 <div class="field"><label>ราคากาแฟ (บาท/ถุง)</label><input id="beanPrice" type="number" value="465" min="0"></div>
-
 <div class="field"><label>น้ำหนักกาแฟ (กรัม)</label><input id="beanPack" type="number" value="1000" min="1"></div>
-
 <div class="field"><label>ใช้กาแฟต่อแก้ว (กรัม)</label><input id="dose" type="number" value="20" min="0" step=".1"></div>
-
 <div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell" type="number" value="60" min="0"></div>
-
 </div>
-
 <p class="note">ส่วนนี้คำนวณต้นทุนเมล็ดกาแฟเท่านั้น หากต้องการคำนวณต้นทุนครบทุกวัตถุดิบ ให้สร้างสูตรในแท็บสูตรเครื่องดื่ม</p>
-
 </div>
-
 <div class="card">
-
 <h2>สรุปต้นทุนเมล็ดกาแฟ</h2>
-
 <div class="summary">
-
 <div class="metric"><small>ต้นทุนเมล็ดกาแฟ</small><b id="beanCost">฿0.00</b></div>
-
 <div class="metric"><small>ต้นทุนรวมส่วนนี้</small><b id="totalCost">฿0.00</b></div>
-
 <div class="metric"><small>ราคาขาย</small><b id="sellDisplay">฿0.00</b></div>
-
 <div class="metric"><small>กำไรเบื้องต้น</small><b id="gross">฿0.00</b></div>
-
 </div>
-
 <div class="big"><small>ต้นทุนเมล็ดกาแฟต่อแก้ว</small><b id="totalBig">฿0.00</b></div>
-
 <p class="note">ตัวเลขนี้ยังไม่รวมวัตถุดิบอื่น ค่าเช่า ค่าแรง ค่าน้ำ ค่าไฟ และค่าใช้จ่ายอื่น</p>
-
 <p class="saved" id="saveStatus">✓ ระบบบันทึกข้อมูลอัตโนมัติ</p>
+</div>
+</section>
 
+<section id="items" class="panel">
+<div class="card">
+<h2>จัดการเมล็ดกาแฟหลายชนิด</h2>
+<p class="sub">เพิ่มเมล็ดแต่ละชนิด พร้อมราคาซื้อและน้ำหนักแพ็กของตัวเอง</p>
+<div id="beanList"></div>
+<button class="add" id="addBean">＋ เพิ่มเมล็ดกาแฟ</button>
+</div>
+<div class="card">
+<h2>จัดการวัตถุดิบ</h2>
+<p class="sub">กำหนดราคาซื้อ ปริมาณในแพ็ก และเลือกหน่วยให้ตรงกับการใช้งาน เช่น ml, กรัม, ชิ้น หรือชุด</p>
+<div id="itemList"></div>
+<button class="add" id="addItem">＋ เพิ่มวัตถุดิบอื่น</button>
+</div>
+</section>
+
+<section id="profit" class="panel">
+<div class="card">
+<h2>วางแผนกำไรรายวัน</h2>
+<div class="grid">
+<div class="field"><label>จำนวนแก้วที่ขายต่อวัน</label><input id="cups" type="number" value="50" min="0"></div>
+<div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input id="sell2" type="number" value="60" min="0"></div>
+</div>
+<div class="summary">
+<div class="metric"><small>ยอดขายต่อวัน</small><b id="dailySales">฿0</b></div>
+<div class="metric"><small>ต้นทุนเมล็ดกาแฟต่อวัน</small><b id="dailyCost">฿0</b></div>
+<div class="metric"><small>กำไรเบื้องต้นต่อวัน</small><b id="dailyProfit">฿0</b></div>
+<div class="metric"><small>กำไรเบื้องต้นต่อ 30 วัน</small><b id="monthlyProfit">฿0</b></div>
+</div>
+<p class="note">คำนวณจากต้นทุนเมล็ดกาแฟเท่านั้น ยังไม่รวมต้นทุนวัตถุดิบอื่นและค่าใช้จ่ายประจำร้าน</p>
+</div>
+</section>
+
+<section id="recipes" class="panel">
+<div class="card">
+<h2>☕ สูตรเครื่องดื่มของร้าน</h2>
+<p class="sub">สร้างสูตรแยกเป็นแก้ว เลือกเมล็ดกาแฟและวัตถุดิบ ระบบจะแสดงหน่วยตามที่กำหนดไว้ในแท็บวัตถุดิบ</p>
+<button class="primary" id="addRecipe">＋ สร้างเมนูเครื่องดื่มใหม่</button>
+<div id="recipeList"></div>
+</div>
+</section>
+
+<section id="electricity" class="panel">
+<div class="card">
+<h2>⚡ คำนวณค่าไฟฟ้า</h2>
+<p class="sub">เพิ่มเครื่องใช้ไฟฟ้าได้หลายรายการ ดูค่าไฟแยกเป็นรายเครื่อง พร้อมสรุปจำนวนเครื่องทั้งหมด</p>
+<div class="field">
+<label>ค่าไฟฟ้าต่อหน่วย (บาท/kWh)</label>
+<input id="electricRateInput" type="number" min="0" step="0.01" value="4.50">
+</div>
+</div>
+<div class="card">
+<h2>เพิ่มเครื่องใช้ไฟฟ้า</h2>
+<div class="field"><label>ชื่อเครื่องใช้ไฟฟ้า</label><input id="applianceName" placeholder="เช่น เครื่องชงกาแฟ"></div>
+<div class="grid">
+<div class="field"><label>กำลังไฟ (W)</label><input id="applianceW" type="number" min="0" placeholder="เช่น 3000"></div>
+<div class="field"><label>ช่วงแรงดันตามป้ายเครื่อง</label><select id="applianceVoltageRange"><option value="220–240 V" selected>220–240 V</option><option value="220 V">220 V</option><option value="230 V">230 V</option><option value="240 V">240 V</option></select><p class="note">เครื่องใช้ไฟฟ้ารุ่นนี้รองรับแรงดันไฟฟ้าตั้งแต่ 220 ถึง 240 โวลต์ สามารถใช้งานกับระบบไฟบ้านในประเทศไทยได้ตามปกติ หากระบบไฟอยู่ในช่วงที่เครื่องรองรับ</p></div>
+<div class="field"><label>แรงดันที่ใช้คำนวณ (V)</label><input id="applianceV" type="number" min="1" value="220" placeholder="เช่น 220"><p class="note">ใช้ตัวเลขนี้คำนวณกระแสไฟฟ้า A โดยประมาณ (กำลังไฟ W ÷ แรงดัน V)</p></div>
+<div class="field"><label>กระแสไฟฟ้า (A) — คำนวณอัตโนมัติ</label><input id="applianceA" type="number" min="0" step="0.01" placeholder="คำนวณจาก W ÷ V" readonly><p class="note">แสดงปริมาณกระแสไฟฟ้าที่เครื่องใช้ขณะทำงาน คำนวณเป็นค่าโดยประมาณจากกำลังไฟ (W) ÷ แรงดันไฟฟ้า (V) ค่าอาจแตกต่างจากการใช้งานจริงตามลักษณะของเครื่อง</p></div>
+<div class="field"><label>ความถี่ตามป้ายเครื่อง</label><select id="applianceHz"><option value="50–60 Hz" selected>50–60 Hz</option><option value="50 Hz">50 Hz</option><option value="60 Hz">60 Hz</option></select><p class="note">หากป้ายเครื่องระบุ 50–60Hz หมายถึงความถี่ไฟฟ้าที่เครื่องรองรับ โดยประเทศไทยใช้ความถี่ 50Hz ซึ่งอยู่ในช่วงที่เครื่องรองรับ</p></div>
+<div class="field"><label>จำนวนเครื่อง</label><input id="applianceQty" type="number" min="1" value="1"></div>
+<div class="field"><label>ใช้งานกี่ชั่วโมง/วัน</label><input id="applianceHours" type="number" min="0" max="24" step="0.5" placeholder="เช่น 8"></div>
 </div>
 
+<button class="primary" id="addAppliance">＋ เพิ่มเครื่องใช้ไฟฟ้า</button>
+<p class="note">กรอกกำลังไฟ W เพื่อคำนวณค่าไฟ ส่วน V, A และ Hz เป็นข้อมูลประกอบของเครื่อง</p>
+</div>
+<div class="card">
+<h2>รายการเครื่องใช้ไฟฟ้า</h2>
+<div class="summary" id="applianceCountSummary">
+<div class="metric"><small>ประเภทเครื่อง</small><b id="applianceTypes">0</b></div>
+<div class="metric"><small>จำนวนเครื่องทั้งหมด</small><b id="applianceTotalQty">0</b></div>
+</div>
+<button class="add" type="button" id="refreshElectricityButton" onclick="refreshElectricityData(this)">↻ รีเฟรชข้อมูล</button>
+<div id="applianceList"></div>
+</div>
 </section>
+</main>
+
+<input id="photoPicker" type="file" accept="image/*" hidden>
+
+<script>
+let items=[
+{id:"milk",name:"นม",emoji:"🥛",price:99,pack:1000,usage:90,unit:"ml"},
+{id:"cup",name:"แก้ว + ฝา",emoji:"🥤",price:180,pack:50,usage:1,unit:"ชุด"},
+{id:"straw",name:"หลอด",emoji:"🧋",price:45,pack:100,usage:1,unit:"เส้น"},
+{id:"syrup",name:"ไซรัป",emoji:"🍯",price:35,pack:800,usage:15,unit:"ml"},
+{id:"sugar",name:"น้ำตาล",emoji:"🍬",price:40,pack:1000,usage:10,unit:"กรัม"},
+{id:"cocoa",name:"ผงโกโก้",emoji:"🍫",price:120,pack:500,usage:15,unit:"กรัม"},
+{id:"tea",name:"ผงชา",emoji:"🍵",price:150,pack:500,usage:15,unit:"กรัม"},
+{id:"ice",name:"น้ำแข็ง",emoji:"🧊",price:60,pack:5000,usage:200,unit:"กรัม",sourceMode:"buy",machineW:0,hoursPerDay:0,outputPerDay:0,electricRate:0},
+{id:"water",name:"น้ำเปล่า",emoji:"💧",price:0,pack:1000,usage:30,unit:"ml",sourceMode:"buy",machineW:0,hoursPerDay:0,outputPerDay:0,electricRate:0}
+];
+let beans=[{id:"bean-default",name:"เมล็ดกาแฟหลัก",price:465,pack:1000}];
+let recipes=[];
+let photoDB=null;
+let photoURLs={};
+let selectedPhotoItem=null;
+const $=id=>document.getElementById(id);
+const money=n=>"฿"+(Number(n)||0).toFixed(2);
+const uid=()=>String(Date.now())+Math.random().toString(16).slice(2,7);
+// เมนูแท็บ: ผูกเหตุการณ์ตั้งแต่ต้น เพื่อให้กดเปลี่ยนหน้าได้แม้ส่วนคำนวณมีปัญหา
+document.addEventListener("click",event=>{
+ const path=typeof event.composedPath==="function"?event.composedPath():[];
+ const tab=event.target.closest?.(".tab[data-tab]")||path.find(node=>node?.matches?.(".tab[data-tab]"));
+ if(!tab)return;
+ event.preventDefault();
+ const target=$(tab.dataset.tab);
+ if(!target)return;
+ document.querySelectorAll(".tab[data-tab]").forEach(t=>t.classList.toggle("active",t===tab));
+ document.querySelectorAll(".panel").forEach(panel=>panel.classList.toggle("active",panel===target));
+ window.scrollTo({top:0,behavior:"auto"});
+},true);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const units=["ml","กรัม","ชิ้น","เส้น","ชุด","แก้ว","ถุง","ขวด","ลิตร"];
+
+function isMakeItem(x){return (x.id==="water"||x.id==="ice"||x.name==="น้ำเปล่า"||x.name==="น้ำแข็ง")&&x.sourceMode==="make";}
+function itemUnitCost(x){
+if(isMakeItem(x)){let output=Number(x.outputPerDay)||0;if(output<=0)return 0;let electricity=(Number(x.machineW)||0)/1000*(Number(x.hoursPerDay)||0)*(Number(x.electricRate)||0);return electricity/output;}
+return Number(x.pack)>0?Number(x.price)/Number(x.pack):0;
+}
+function itemCost(x){return itemUnitCost(x)*Number(x.usage||0);}
+function beanCost(x,qty){return Number(x.pack)>0?Number(x.price)/Number(x.pack)*Number(qty):0;}
+
+function saveData(){
+try{const data={items,beans,recipes,beanPrice:$("beanPrice").value,beanPack:$("beanPack").value,dose:$("dose").value,sell:$("sell").value,cups:$("cups").value,sell2:$("sell2").value};localStorage.setItem("coffeeCostData",JSON.stringify(data));$("saveStatus").textContent="✓ บันทึกข้อมูลแล้ว";}
+catch(e){$("saveStatus").textContent="ไม่สามารถบันทึกข้อมูลได้";}
+}
+function loadData(){
+try{const saved=localStorage.getItem("coffeeCostData");if(!saved)return;const d=JSON.parse(saved);if(Array.isArray(d.items))items=d.items;if(Array.isArray(d.beans)&&d.beans.length)beans=d.beans;if(Array.isArray(d.recipes))recipes=d.recipes;["beanPrice","beanPack","dose","sell","cups","sell2"].forEach(id=>{if(d[id]!==undefined)$(id).value=d[id];});if(!Array.isArray(d.beans)||!d.beans.length)beans=[{id:"bean-default",name:"เมล็ดกาแฟหลัก",price:Number(d.beanPrice)||465,pack:Number(d.beanPack)||1000}];}
+catch(e){console.log("โหลดข้อมูลเดิมไม่สำเร็จ");}
+}
+function prepareProductionItems(){
+let water=items.find(x=>x.id==="water"||x.name==="น้ำเปล่า"||x.name==="น้ำ");if(!water){water={id:"water",name:"น้ำเปล่า",emoji:"💧",price:0,pack:1000,usage:30,unit:"ml"};items.push(water);}if(!water.id)water.id="water";if(!water.unit)water.unit="ml";if(!water.emoji)water.emoji="💧";
+let ice=items.find(x=>x.id==="ice"||x.name==="น้ำแข็ง");if(ice){if(!ice.id)ice.id="ice";if(!ice.unit)ice.unit="กรัม";if(!ice.emoji)ice.emoji="🧊";}
+[water,ice].filter(Boolean).forEach(x=>{if(!x.sourceMode)x.sourceMode="buy";if(x.machineW===undefined)x.machineW=0;if(x.hoursPerDay===undefined)x.hoursPerDay=0;if(x.outputPerDay===undefined)x.outputPerDay=0;if(x.electricRate===undefined)x.electricRate=0;});
+}
+function openPhotoDB(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(new Error("อุปกรณ์นี้ไม่รองรับการบันทึกรูป"));return;}const request=indexedDB.open("CoffeeCostPhotos",1);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains("photos"))db.createObjectStore("photos");};request.onsuccess=()=>{photoDB=request.result;resolve(photoDB);};request.onerror=()=>reject(request.error);});}
+function storePhoto(key,blob){return new Promise((resolve,reject)=>{if(!photoDB){reject(new Error("ยังเปิดระบบเก็บรูปไม่ได้"));return;}const tx=photoDB.transaction("photos","readwrite");tx.objectStore("photos").put(blob,key);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
+function getPhoto(key){return new Promise((resolve,reject)=>{if(!photoDB||!key){resolve(null);return;}const tx=photoDB.transaction("photos","readonly");const req=tx.objectStore("photos").get(key);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});}
+function deletePhoto(key){return new Promise(resolve=>{if(!photoDB||!key){resolve();return;}const tx=photoDB.transaction("photos","readwrite");tx.objectStore("photos").delete(key);tx.oncomplete=()=>resolve();tx.onerror=()=>resolve();});}
+async function showPhoto(item){if(!item.photoKey)return;try{const blob=await getPhoto(item.photoKey);if(!blob)return;if(photoURLs[item.id])URL.revokeObjectURL(photoURLs[item.id]);photoURLs[item.id]=URL.createObjectURL(blob);const img=document.querySelector(`[data-photo="${item.id}"]`);if(img)img.src=photoURLs[item.id];}catch(e){console.log("โหลดรูปไม่สำเร็จ",e);}}
+function choosePhoto(id){selectedPhotoItem=id;$("photoPicker").value="";$("photoPicker").click();}
+$("photoPicker").addEventListener("change",async function(){const file=this.files&&this.files[0];if(!file||!selectedPhotoItem)return;if(!file.type.startsWith("image/")){alert("กรุณาเลือกรูปภาพ");return;}const item=items.find(x=>x.id===selectedPhotoItem);if(!item)return;try{if(!photoDB)await openPhotoDB();const key="photo-"+item.id;await storePhoto(key,file);item.photoKey=key;saveData();render();}catch(e){alert("บันทึกรูปไม่สำเร็จ กรุณาลองอีกครั้ง");console.log(e);}});
+async function removePhoto(id){const item=items.find(x=>x.id===id);if(!item||!item.photoKey)return;await deletePhoto(item.photoKey);if(photoURLs[id]){URL.revokeObjectURL(photoURLs[id]);delete photoURLs[id];}item.photoKey="";saveData();render();}
+function unitSelect(value,index){return `<select onchange="updateItem(${index},'unit',this.value)">${units.map(u=>`<option value="${u}" ${u===(value||"กรัม")?"selected":""}>${u}</option>`).join("")}</select>`;}
+function renderItems(){
+$("itemList").innerHTML=items.map((x,i)=>{
+let productionItem=x.id==="water"||x.id==="ice"||x.name==="น้ำเปล่า"||x.name==="น้ำแข็ง";let make=isMakeItem(x);
+let productionFields=productionItem?`<div class="mode-box"><div class="field"><label>รูปแบบการได้มาของ${safe(x.name)}</label><select onchange="updateItem(${i},'sourceMode',this.value)"><option value="buy" ${!make?"selected":""}>🛒 ซื้อจากภายนอก</option><option value="make" ${make?"selected":""}>⚡ ผลิตเอง คำนวณค่าไฟ</option></select></div>${make?`<p class="mode-note">กรอกข้อมูลเครื่องผลิต เพื่อคำนวณค่าไฟตามปริมาณที่ผลิตได้ต่อวัน</p><div class="grid"><div class="field"><label>กำลังไฟเครื่อง (วัตต์)</label><input type="number" min="0" value="${Number(x.machineW)||0}" onchange="updateItem(${i},'machineW',this.value)"></div><div class="field"><label>ใช้งานกี่ชั่วโมง/วัน</label><input type="number" min="0" step=".1" value="${Number(x.hoursPerDay)||0}" onchange="updateItem(${i},'hoursPerDay',this.value)"></div><div class="field"><label>ผลิตได้ต่อวัน (${safe(x.unit||"หน่วย")})</label><input type="number" min="0" step=".1" value="${Number(x.outputPerDay)||0}" onchange="updateItem(${i},'outputPerDay',this.value)"></div><div class="field"><label>ค่าไฟ (บาท/หน่วย)</label><input type="number" min="0" step=".01" value="${Number(x.electricRate)||0}" onchange="updateItem(${i},'electricRate',this.value)"></div></div><div class="note">ค่าไฟต่อวัน: ${money((Number(x.machineW)||0)/1000*(Number(x.hoursPerDay)||0)*(Number(x.electricRate)||0))}</div>`:""}</div>`:"";
+let purchaseFields=(!productionItem||!make)?`<div class="grid"><div class="field"><label>ราคาซื้อ (บาท)</label><input type="number" min="0" value="${Number(x.price)||0}" onchange="updateItem(${i},'price',this.value)"></div><div class="field"><label>ปริมาณในแพ็ก (${safe(x.unit||"กรัม")})</label><input type="number" min="0" value="${Number(x.pack)||0}" onchange="updateItem(${i},'pack',this.value)"></div></div>`:"";
+return `<div class="entry"><div class="entrytop"><strong>${safe(x.emoji||"🧺")} ${safe(x.name)}</strong><button class="remove" onclick="removeItem(${i})">ลบ</button></div><div class="photo-row">${x.photoKey?`<img class="photo-preview" data-photo="${safe(x.id)}" alt="รูป${safe(x.name)}">`:`<div class="photo-placeholder">${safe(x.emoji||"🧺")}</div>`}<div class="photo-actions"><button class="photo-btn" onclick="choosePhoto('${safe(x.id)}')">${x.photoKey?"เปลี่ยนรูปจากอัลบั้ม":"เลือกรูปจากอัลบั้ม"}</button>${x.photoKey?`<button class="clear-photo" onclick="removePhoto('${safe(x.id)}')">ลบรูป</button>`:""}</div></div>${productionFields}${purchaseFields}<div class="grid"><div class="field"><label>หน่วยที่ใช้</label>${unitSelect(x.unit,i)}</div><div class="field"><label>ใช้ต่อแก้ว (${safe(x.unit||"กรัม")})</label><input type="number" min="0" step=".1" value="${Number(x.usage)||0}" onchange="updateItem(${i},'usage',this.value)"></div></div><div class="cost">ต้นทุนตามปริมาณที่ตั้งไว้ ${money(itemCost(x))}</div></div>`;
+}).join("");items.forEach(showPhoto);
+}
+function render(){
+renderItems();
+$("beanList").innerHTML=beans.map((b,i)=>`<div class="entry"><div class="entrytop"><strong>☕ ${safe(b.name)}</strong><button class="remove" onclick="removeBean(${i})">ลบ</button></div><div class="field"><label>ชื่อเมล็ดกาแฟ</label><input value="${safe(b.name)}" onchange="updateBean(${i},'name',this.value)"></div><div class="grid"><div class="field"><label>ราคาซื้อ (บาท)</label><input type="number" min="0" value="${Number(b.price)||0}" onchange="updateBean(${i},'price',this.value)"></div><div class="field"><label>น้ำหนักในถุง (กรัม)</label><input type="number" min="1" value="${Number(b.pack)||0}" onchange="updateBean(${i},'pack',this.value)"></div></div><div class="cost">ราคาต่อกรัม ${money(Number(b.pack)>0?b.price/b.pack:0)}</div></div>`).join("");
+calc();renderRecipes();
+}
+window.updateItem=(i,k,v)=>{if(k==="name"||k==="unit"||k==="sourceMode")items[i][k]=v;else items[i][k]=Math.max(0,Number(v)||0);render();saveData();};
+window.removeItem=async i=>{if(!confirm("ต้องการลบวัตถุดิบนี้ใช่ไหม?"))return;if(items[i].photoKey)await deletePhoto(items[i].photoKey);if(photoURLs[items[i].id])URL.revokeObjectURL(photoURLs[items[i].id]);items.splice(i,1);render();saveData();};
+window.updateBean=(i,k,v)=>{beans[i][k]=k==="name"?v:Math.max(0,Number(v)||0);render();saveData();};
+window.removeBean=i=>{if(!confirm("ต้องการลบเมล็ดกาแฟนี้ใช่ไหม?"))return;beans.splice(i,1);render();saveData();};
+$("addItem").onclick=()=>{let name=prompt("ชื่อวัตถุดิบ เช่น ผงมัทฉะ");if(name&&name.trim()){items.push({id:uid(),name:name.trim(),emoji:"🧺",price:0,pack:1,usage:0,unit:"กรัม"});render();saveData();}};
+$("addBean").onclick=()=>{let name=prompt("ชื่อเมล็ดกาแฟ เช่น House Blend");if(name&&name.trim()){beans.push({id:uid(),name:name.trim(),price:0,pack:1000});render();saveData();}};
+function calc(){
+let bean=Number($("beanPack").value)>0?Number($("beanPrice").value)/Number($("beanPack").value)*Number($("dose").value):0;let sell=Number($("sell").value)||0;
+$("beanCost").textContent=money(bean);$("totalCost").textContent=money(bean);$("sellDisplay").textContent=money(sell);$("totalBig").textContent=money(bean);$("gross").textContent=money(sell-bean);
+let cups=Number($("cups").value)||0;let sell2=Number($("sell2").value)||0;
+$("dailySales").textContent=money(cups*sell2);$("dailyCost").textContent=money(cups*bean);$("dailyProfit").textContent=money(cups*(sell2-bean));$("monthlyProfit").textContent=money(cups*(sell2-bean)*30);
+}
+function ingredientOptions(selected){let opts='<option value="">เลือกวัตถุดิบ</option>';beans.forEach(b=>opts+=`<option value="bean:${safe(b.id)}" ${selected==="bean:"+b.id?"selected":""}>☕ ${safe(b.name)}</option>`);items.forEach(x=>opts+=`<option value="item:${safe(x.id||x.name)}" ${selected==="item:"+(x.id||x.name)?"selected":""}>${safe(x.emoji||"🧺")} ${safe(x.name)}</option>`);return opts;}
+function getIngredient(key){if(!key)return null;let [type,id]=key.split(":");if(type==="bean"){let found=beans.find(x=>x.id===id);return found?{type:"bean",data:found}:null;}if(type==="item"){let found=items.find(x=>x.id===id||x.name===id);return found?{type:"item",data:found}:null;}return null;}
+function lineUnit(key){let found=getIngredient(key);if(!found)return "";return found.type==="bean"?"กรัม":(found.data.unit||"กรัม");}
+function lineCost(line){let found=getIngredient(line.key);if(!found)return 0;return found.type==="bean"?beanCost(found.data,line.qty):itemCost({...found.data,usage:Number(line.qty)||0});}
+function recipeCost(r){return (r.lines||[]).reduce((s,l)=>s+lineCost(l),0);}
+function renderRecipes(){
+$("recipeList").innerHTML=recipes.map((r,i)=>`<div class="recipe"><div class="entrytop"><strong>🥤 ${safe(r.name)}</strong><button class="remove" onclick="deleteRecipe(${i})">ลบเมนู</button></div><div class="field"><label>ชื่อเมนู</label><input value="${safe(r.name)}" onchange="editRecipe(${i},'name',this.value)"></div><div class="field"><label>ราคาขายต่อแก้ว (บาท)</label><input type="number" min="0" value="${Number(r.sell)||0}" onchange="editRecipe(${i},'sell',this.value)"></div><strong style="font-size:13px">วัตถุดิบในสูตร</strong>${(r.lines||[]).map((l,j)=>`<div class="recipe-line"><select onchange="editLine(${i},${j},'key',this.value)">${ingredientOptions(l.key)}</select><input type="number" min="0" step=".1" placeholder="ปริมาณ" value="${Number(l.qty)||0}" onchange="editLine(${i},${j},'qty',this.value)"><span class="unit-label">${safe(lineUnit(l.key))}</span><span class="linecost">${money(lineCost(l))}</span><button class="smallbtn" onclick="deleteLine(${i},${j})">×</button></div>`).join("")}<p class="note">ลำดับช่อง: วัตถุดิบ / ปริมาณ / หน่วย / ต้นทุน</p><button class="add" onclick="addLine(${i})">＋ เพิ่มวัตถุดิบในสูตร</button><div class="recipe-total"><div style="display:flex;justify-content:space-between"><span>ต้นทุนต่อแก้ว</span><b>${money(recipeCost(r))}</b></div><div style="display:flex;justify-content:space-between;margin-top:7px"><span>กำไรขั้นต้นต่อแก้ว</span><b>${money((Number(r.sell)||0)-recipeCost(r))}</b></div><div style="display:flex;justify-content:space-between;margin-top:7px"><span>ราคาขาย</span><b>${money(r.sell)}</b></div></div></div>`).join("");
+if(!recipes.length)$("recipeList").innerHTML='<p class="note">ยังไม่มีสูตรเครื่องดื่ม กดปุ่มด้านบนเพื่อสร้างเมนูแรกของคุณ</p>';
+}
+$("addRecipe").onclick=()=>{let name=prompt("ตั้งชื่อเมนู เช่น อเมริกาโน่เย็น");if(name&&name.trim()){recipes.push({id:uid(),name:name.trim(),sell:0,lines:[]});renderRecipes();saveData();}};
+window.editRecipe=(i,k,v)=>{recipes[i][k]=k==="name"?v:Math.max(0,Number(v)||0);renderRecipes();saveData();};
+window.editLine=(i,j,k,v)=>{recipes[i].lines[j][k]=k==="qty"?Math.max(0,Number(v)||0):v;renderRecipes();saveData();};
+window.addLine=i=>{recipes[i].lines.push({key:"",qty:0});renderRecipes();saveData();};
+window.deleteLine=(i,j)=>{recipes[i].lines.splice(j,1);renderRecipes();saveData();};
+window.deleteRecipe=i=>{if(!confirm("ต้องการลบเมนูนี้ใช่ไหม?"))return;recipes.splice(i,1);renderRecipes();saveData();};
+
+// ระบบค่าไฟฟ้า: แสดงค่าไฟแยกเครื่อง ไม่มีการรวมยอดค่าไฟทุกเครื่อง
+let appliances=[];
+let electricityRate=4.50;
+function saveElectricityData(){try{localStorage.setItem("coffeeElectricityData",JSON.stringify({appliances,electricityRate}));}catch(e){console.log("บันทึกข้อมูลค่าไฟไม่สำเร็จ",e);}}
+function loadElectricityData(){try{const saved=localStorage.getItem("coffeeElectricityData");if(saved){const data=JSON.parse(saved);if(Array.isArray(data.appliances))appliances=data.appliances;if(data.electricityRate!==undefined)electricityRate=Math.max(0,Number(data.electricityRate)||0);}}catch(e){console.log("โหลดข้อมูลค่าไฟไม่สำเร็จ",e);}$("electricRateInput").value=electricityRate;}
+function updateCurrentPreview(){
+const w=Number($("applianceW").value),v=Number($("applianceV").value);
+$("applianceA").value=($("applianceW").value!==""&&$("applianceV").value!==""&&w>0&&v>0)?(w/v).toFixed(2):"";
+}
+["applianceW","applianceV"].forEach(id=>$(id).addEventListener("input",updateCurrentPreview));
+function renderElectricity(){
+const rate=Math.max(0,Number(electricityRate)||0);
+const totalQty=appliances.reduce((sum,x)=>sum+Math.max(1,Number(x.qty)||1),0);
+$("applianceTypes").textContent=appliances.length;
+$("applianceTotalQty").textContent=totalQty;
+$("applianceList").innerHTML=appliances.map((x,i)=>{
+const watts=Math.max(0,Number(x.watts)||0),qty=Math.max(1,Number(x.qty)||1),hours=Math.max(0,Math.min(24,Number(x.hours)||0));
+const hourly=watts/1000*qty*rate, daily=hourly*hours, monthly=daily*30, yearly=daily*365;
+const amps=(watts>0&&Number(x.volts)>0)?(watts/Number(x.volts)).toFixed(2):(Number(x.amps)||0).toFixed(2);
+return `<div class="entry">
+<div class="entrytop"><strong>⚡ ${safe(x.name)}</strong><button class="remove" onclick="deleteAppliance(${i})">ลบ</button></div>
+<div class="grid">
+<div class="field"><label>ชื่อเครื่อง</label><input value="${safe(x.name)}" onchange="updateAppliance(${i},'name',this.value)"></div>
+<div class="field"><label>กำลังไฟ (W)</label><input type="number" min="0" value="${watts}" onchange="updateAppliance(${i},'watts',this.value)"></div>
+<div class="field"><label>ช่วงแรงดันตามป้ายเครื่อง</label><select onchange="updateAppliance(${i},'voltageRange',this.value)"><option value="220–240 V" ${(!x.voltageRange||x.voltageRange==='220–240 V')?'selected':''}>220–240 V</option><option value="220 V" ${x.voltageRange==='220 V'?'selected':''}>220 V</option><option value="230 V" ${x.voltageRange==='230 V'?'selected':''}>230 V</option><option value="240 V" ${x.voltageRange==='240 V'?'selected':''}>240 V</option></select><p class="note">รองรับแรงดัน 220 ถึง 240 โวลต์ หากระบบไฟอยู่ในช่วงนี้สามารถใช้งานได้ตามปกติ</p></div>
+<div class="field"><label>แรงดันที่ใช้คำนวณ (V)</label><input type="number" min="1" value="${Number(x.volts)||220}" onchange="updateAppliance(${i},'volts',this.value)"><p class="note">ใช้คำนวณกระแสไฟ A โดยประมาณ (W ÷ V)</p></div>
+<div class="field"><label>กระแสไฟฟ้า (A)</label><input value="${amps}" readonly><p class="note">แสดงค่ากระแสไฟฟ้าโดยประมาณ คำนวณจากกำลังไฟ (W) ÷ แรงดันไฟฟ้า (V) ค่าอาจแตกต่างจากการใช้งานจริง</p></div>
+<div class="field"><label>ความถี่ตามป้ายเครื่อง</label><select onchange="updateAppliance(${i},'hzRange',this.value)"><option value="50–60 Hz" ${(!x.hzRange||x.hzRange==='50–60 Hz')?'selected':''}>50–60 Hz</option><option value="50 Hz" ${x.hzRange==='50 Hz'?'selected':''}>50 Hz</option><option value="60 Hz" ${x.hzRange==='60 Hz'?'selected':''}>60 Hz</option></select><p class="note">ประเทศไทยใช้ความถี่ 50Hz ซึ่งอยู่ในช่วงที่เครื่องรองรับ</p></div>
+<div class="field"><label>จำนวนเครื่อง</label><input type="number" min="1" value="${qty}" onchange="updateAppliance(${i},'qty',this.value)"></div>
+<div class="field"><label>ชั่วโมงใช้งาน/วัน</label><input type="number" min="0" max="24" step="0.5" value="${hours}" onchange="updateAppliance(${i},'hours',this.value)"></div>
+</div>
+<div class="appliance-summary">
+<div class="summary-line"><span>ค่าไฟต่อชั่วโมง</span><strong>${money(hourly)}</strong></div>
+<div class="summary-line"><span>ค่าไฟต่อวัน</span><strong>${money(daily)}</strong></div>
+<div class="summary-line"><span>ค่าไฟต่อเดือน (30 วัน)</span><strong>${money(monthly)}</strong></div>
+<div class="summary-line"><span>ค่าไฟต่อปี (365 วัน)</span><strong>${money(yearly)}</strong></div>
+</div>
+</div>`;
+}).join("");
+if(!appliances.length)$("applianceList").innerHTML='<p class="note">ยังไม่มีเครื่องใช้ไฟฟ้า กรอกข้อมูลด้านบนแล้วกดเพิ่มเครื่องใช้ไฟฟ้า</p>';
+}
+$("addAppliance").onclick=()=>{
+const name=$("applianceName").value.trim(),watts=Number($("applianceW").value),volts=Number($("applianceV").value),hours=Number($("applianceHours").value),qty=Number($("applianceQty").value);
+if(!name){alert("กรุณากรอกชื่อเครื่องใช้ไฟฟ้า");return;}
+if($("applianceW").value===""||!Number.isFinite(watts)||watts<=0){alert("กรุณากรอกกำลังไฟ W ให้ถูกต้อง");return;}
+if($("applianceHours").value===""||!Number.isFinite(hours)||hours<0||hours>24){alert("กรุณากรอกชั่วโมงใช้งานระหว่าง 0 ถึง 24 ชั่วโมง");return;}
+if(!Number.isFinite(qty)||qty<1){alert("จำนวนเครื่องต้องไม่น้อยกว่า 1");return;}
+appliances.push({id:uid(),name,watts,volts:Math.max(1,volts||220),voltageRange:$("applianceVoltageRange").value,amps:(watts>0&&(volts||220)>0)?watts/(volts||220):0,hz:0,hzRange:$("applianceHz").value,qty,hours});
+["applianceName","applianceW","applianceA","applianceHours"].forEach(id=>$(id).value="");$("applianceV").value=220;$("applianceVoltageRange").value="220–240 V";$("applianceHz").value="50–60 Hz";$("applianceQty").value=1;
+renderElectricity();saveElectricityData();
+};
+window.refreshElectricityData=button=>{renderElectricity();saveElectricityData();if(button){button.textContent="✓ อัปเดตแล้ว";button.disabled=true;setTimeout(()=>{if(button.isConnected){button.textContent="↻ รีเฟรชข้อมูล";button.disabled=false;}},1400);}};
+window.updateAppliance=(i,key,value)=>{
+if(!appliances[i])return;
+if(key==="name"||key==="voltageRange"||key==="hzRange")appliances[i][key]=value;
+else{let number=Number(value);if(!Number.isFinite(number)||number<0)number=0;if(key==="qty")number=Math.max(1,number);if(key==="hours")number=Math.min(24,number);appliances[i][key]=number;}
+if(key==="watts"||key==="volts"){const w=Number(appliances[i].watts)||0,v=Number(appliances[i].volts)||0;appliances[i].amps=w>0&&v>0?w/v:0;}
+renderElectricity();saveElectricityData();
+};
+window.deleteAppliance=i=>{if(!confirm("ต้องการลบเครื่องใช้ไฟฟ้านี้ใช่ไหม?"))return;appliances.splice(i,1);renderElectricity();saveElectricityData();};
+$("electricRateInput").addEventListener("input",()=>{electricityRate=Math.max(0,Number($("electricRateInput").value)||0);renderElectricity();saveElectricityData();});
+
+document.querySelectorAll("input:not([type=file])").forEach(el=>{
+el.addEventListener("input",()=>{if(el.id!=="electricRateInput"&&!["applianceW","applianceV","applianceA"].includes(el.id)){calc();saveData();}});
+el.addEventListener("change",()=>{if(el.id!=="electricRateInput"&&!["applianceW","applianceV","applianceA"].includes(el.id)){calc();saveData();}});
+});
+
+async function startApp(){
+loadData();loadElectricityData();prepareProductionItems();items.forEach(x=>{if(!x.id)x.id=uid();if(!x.unit)x.unit="กรัม";});beans.forEach(x=>{if(!x.id)x.id=uid();});
+try{await openPhotoDB();}catch(e){console.log("ระบบรูปภาพยังไม่พร้อม",e);}
+render();renderElectricity();saveData();
+}
+startApp();
+</script>
+</body>
+</html>
