@@ -167,6 +167,7 @@ button{cursor:pointer}
 <div class="field"><label>ใช้งานกี่ชั่วโมง/วัน</label><input id="applianceHours" type="number" min="0" max="24" step="0.5" placeholder="เช่น 8"></div>
 </div>
 <p class="note" id="currentHint">กรอกกำลังไฟ W และแรงดันไฟ V ระบบจะคำนวณกระแสไฟ A ให้อัตโนมัติ (A = W ÷ V)</p>
+<button class="add" id="refreshElectricity" type="button">↻ รีเฟรชข้อมูล</button>
 <button class="primary" id="addAppliance">＋ เพิ่มเครื่องใช้ไฟฟ้า</button>
 <p class="note">กรอกกำลังไฟ W เพื่อคำนวณค่าไฟ ส่วน V, A และ Hz เป็นข้อมูลประกอบของเครื่อง</p>
 </div>
@@ -282,6 +283,7 @@ let appliances=[];
 let electricityRate=4.50;
 function saveElectricityData(){try{localStorage.setItem("coffeeElectricityData",JSON.stringify({appliances,electricityRate}));}catch(e){console.log("บันทึกข้อมูลค่าไฟไม่สำเร็จ",e);}}
 function loadElectricityData(){try{const saved=localStorage.getItem("coffeeElectricityData");if(saved){const data=JSON.parse(saved);if(Array.isArray(data.appliances))appliances=data.appliances;if(data.electricityRate!==undefined)electricityRate=Math.max(0,Number(data.electricityRate)||0);}}catch(e){console.log("โหลดข้อมูลค่าไฟไม่สำเร็จ",e);}$("electricRateInput").value=electricityRate;}
+$("refreshElectricity").addEventListener("click",()=>{loadElectricityData();renderElectricity();saveElectricityData();const button=$("refreshElectricity");button.textContent="✓ อัปเดตข้อมูลแล้ว";setTimeout(()=>{button.textContent="↻ รีเฟรชข้อมูล";},1600);});
 function updateCurrentPreview(){
 const w=Number($("applianceW").value),v=Number($("applianceV").value);
 $("applianceA").value=($("applianceW").value!==""&&$("applianceV").value!==""&&w>0&&v>0)?(w/v).toFixed(2):"";
