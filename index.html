@@ -57,9 +57,6 @@ button{cursor:pointer}
 .mode-box label{font-weight:700;color:var(--ink)}
 .mode-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px}
 .appliance-summary{background:#f7f1eb;border-radius:12px;padding:12px;margin-top:12px}
-.refresh-btn{border-style:dashed;margin-top:12px}
-#applianceList .entry{padding:14px 0}
-#applianceList .entrytop{margin-bottom:8px}
 .appliance-summary .summary-line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px}
 .appliance-summary strong{color:var(--green)}
 @media(max-width:430px){
@@ -163,9 +160,9 @@ button{cursor:pointer}
 <div class="field"><label>ชื่อเครื่องใช้ไฟฟ้า</label><input id="applianceName" placeholder="เช่น เครื่องชงกาแฟ"></div>
 <div class="grid">
 <div class="field"><label>กำลังไฟ (W)</label><input id="applianceW" type="number" min="0" placeholder="เช่น 3000"></div>
-<div class="field"><label>แรงดันไฟ (V)</label><input id="applianceV" type="number" min="0" placeholder="เช่น 220"></div>
-<div class="field"><label>กระแสไฟ (A) — คำนวณอัตโนมัติ</label><input id="applianceA" type="number" min="0" step="0.01" placeholder="คำนวณจาก W ÷ V" readonly></div>
-<div class="field"><label>ความถี่ (Hz)</label><input id="applianceHz" type="number" min="0" placeholder="เช่น 50"></div>
+<div class="field"><label>แรงดันไฟฟ้า (V)</label><input id="applianceV" type="text" inputmode="text" placeholder="เช่น 220-240"><small class="note">ช่วงแรงดันไฟฟ้าที่เครื่องรองรับตามป้ายระบุ เช่น 220-240 V</small></div>
+<div class="field"><label>กระแสไฟฟ้า (A) — คำนวณอัตโนมัติ</label><input id="applianceA" type="text" placeholder="คำนวณจาก W ÷ V" readonly><small class="note">ค่ากระแสไฟโดยประมาณ คำนวณจากช่วงแรงดันที่กรอก</small></div>
+<div class="field"><label>ความถี่ (Hz)</label><input id="applianceHz" type="text" inputmode="text" placeholder="เช่น 50-60"><small class="note">ความถี่ไฟฟ้าที่เครื่องรองรับตามป้ายระบุ เช่น 50-60 Hz</small></div>
 <div class="field"><label>จำนวนเครื่อง</label><input id="applianceQty" type="number" min="1" value="1"></div>
 <div class="field"><label>ใช้งานกี่ชั่วโมง/วัน</label><input id="applianceHours" type="number" min="0" max="24" step="0.5" placeholder="เช่น 8"></div>
 </div>
@@ -174,16 +171,11 @@ button{cursor:pointer}
 <p class="note">กรอกกำลังไฟ W เพื่อคำนวณค่าไฟ ส่วน V, A และ Hz เป็นข้อมูลประกอบของเครื่อง</p>
 </div>
 <div class="card">
-<h2>สรุปเครื่องใช้ไฟฟ้า</h2>
+<h2>รายการเครื่องใช้ไฟฟ้า</h2>
 <div class="summary" id="applianceCountSummary">
 <div class="metric"><small>ประเภทเครื่อง</small><b id="applianceTypes">0</b></div>
 <div class="metric"><small>จำนวนเครื่องทั้งหมด</small><b id="applianceTotalQty">0</b></div>
 </div>
-<button class="add refresh-btn" type="button" onclick="refreshElectricityData(this)">↻ รีเฟรชข้อมูล</button>
-<p class="note">กดเพื่อโหลดรายการที่บันทึกไว้และอัปเดตตัวเลข โดยไม่ลบข้อมูลเดิม</p>
-</div>
-<div class="card">
-<h2>รายการเครื่องใช้ไฟฟ้า</h2>
 <div id="applianceList"></div>
 </div>
 </section>
@@ -290,9 +282,22 @@ let appliances=[];
 let electricityRate=4.50;
 function saveElectricityData(){try{localStorage.setItem("coffeeElectricityData",JSON.stringify({appliances,electricityRate}));}catch(e){console.log("บันทึกข้อมูลค่าไฟไม่สำเร็จ",e);}}
 function loadElectricityData(){try{const saved=localStorage.getItem("coffeeElectricityData");if(saved){const data=JSON.parse(saved);if(Array.isArray(data.appliances))appliances=data.appliances;if(data.electricityRate!==undefined)electricityRate=Math.max(0,Number(data.electricityRate)||0);}}catch(e){console.log("โหลดข้อมูลค่าไฟไม่สำเร็จ",e);}$("electricRateInput").value=electricityRate;}
+function parseElectricalRange(value){
+const nums=String(value??"").trim().replace(/[–—]/g,"-").match(/\d+(?:\.\d+)?/g);
+if(!nums||!nums.length)return null;
+const a=Number(nums[0]),b=nums.length>1?Number(nums[1]):a;
+if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<=0)return null;
+return {min:Math.min(a,b),max:Math.max(a,b),isRange:nums.length>1&&a!==b};
+}
+function currentFromRange(watts,voltageText){
+const range=parseElectricalRange(voltageText);
+if(!(Number(watts)>0)||!range)return "";
+const low=(Number(watts)/range.max).toFixed(2),high=(Number(watts)/range.min).toFixed(2);
+return range.isRange?`${low}–${high} A`:`${low} A`;
+}
 function updateCurrentPreview(){
-const w=Number($("applianceW").value),v=Number($("applianceV").value);
-$("applianceA").value=($("applianceW").value!==""&&$("applianceV").value!==""&&w>0&&v>0)?(w/v).toFixed(2):"";
+const w=Number($("applianceW").value);
+$("applianceA").value=currentFromRange(w,$("applianceV").value);
 }
 ["applianceW","applianceV"].forEach(id=>$(id).addEventListener("input",updateCurrentPreview));
 function renderElectricity(){
@@ -303,15 +308,16 @@ $("applianceTotalQty").textContent=totalQty;
 $("applianceList").innerHTML=appliances.map((x,i)=>{
 const watts=Math.max(0,Number(x.watts)||0),qty=Math.max(1,Number(x.qty)||1),hours=Math.max(0,Math.min(24,Number(x.hours)||0));
 const hourly=watts/1000*qty*rate, daily=hourly*hours, monthly=daily*30, yearly=daily*365;
-const amps=(watts>0&&Number(x.volts)>0)?(watts/Number(x.volts)).toFixed(2):(Number(x.amps)||0).toFixed(2);
+const voltageText=x.voltsText??x.volts??"",hzText=x.hzText??x.hz??"";
+const amps=currentFromRange(watts,voltageText)||(Number(x.amps)>0?`${Number(x.amps).toFixed(2)} A`:"—");
 return `<div class="entry">
 <div class="entrytop"><strong>⚡ ${safe(x.name)}</strong><button class="remove" onclick="deleteAppliance(${i})">ลบ</button></div>
 <div class="grid">
 <div class="field"><label>ชื่อเครื่อง</label><input value="${safe(x.name)}" onchange="updateAppliance(${i},'name',this.value)"></div>
 <div class="field"><label>กำลังไฟ (W)</label><input type="number" min="0" value="${watts}" onchange="updateAppliance(${i},'watts',this.value)"></div>
-<div class="field"><label>แรงดันไฟ (V)</label><input type="number" min="0" value="${Number(x.volts)||0}" onchange="updateAppliance(${i},'volts',this.value)"></div>
-<div class="field"><label>กระแสไฟ (A)</label><input value="${amps}" readonly></div>
-<div class="field"><label>ความถี่ (Hz)</label><input type="number" min="0" value="${Number(x.hz)||0}" onchange="updateAppliance(${i},'hz',this.value)"></div>
+<div class="field"><label>แรงดันไฟฟ้า (V)</label><input type="text" value="${safe(String(voltageText))}" placeholder="เช่น 220-240" onchange="updateAppliance(${i},'voltsText',this.value)"><small class="note">ช่วงแรงดันที่เครื่องรองรับตามป้ายระบุ</small></div>
+<div class="field"><label>กระแสไฟฟ้า (A)</label><input value="${amps}" readonly><small class="note">คำนวณโดยประมาณจาก W ÷ V</small></div>
+<div class="field"><label>ความถี่ (Hz)</label><input type="text" value="${safe(String(hzText))}" placeholder="เช่น 50-60" onchange="updateAppliance(${i},'hzText',this.value)"><small class="note">ช่วงความถี่ที่เครื่องรองรับตามป้ายระบุ</small></div>
 <div class="field"><label>จำนวนเครื่อง</label><input type="number" min="1" value="${qty}" onchange="updateAppliance(${i},'qty',this.value)"></div>
 <div class="field"><label>ชั่วโมงใช้งาน/วัน</label><input type="number" min="0" max="24" step="0.5" value="${hours}" onchange="updateAppliance(${i},'hours',this.value)"></div>
 </div>
@@ -326,21 +332,21 @@ return `<div class="entry">
 if(!appliances.length)$("applianceList").innerHTML='<p class="note">ยังไม่มีเครื่องใช้ไฟฟ้า กรอกข้อมูลด้านบนแล้วกดเพิ่มเครื่องใช้ไฟฟ้า</p>';
 }
 $("addAppliance").onclick=()=>{
-const name=$("applianceName").value.trim(),watts=Number($("applianceW").value),volts=Number($("applianceV").value),hours=Number($("applianceHours").value),qty=Number($("applianceQty").value);
+const name=$("applianceName").value.trim(),watts=Number($("applianceW").value),voltsText=$("applianceV").value.trim(),hzText=$("applianceHz").value.trim(),hours=Number($("applianceHours").value),qty=Number($("applianceQty").value);
 if(!name){alert("กรุณากรอกชื่อเครื่องใช้ไฟฟ้า");return;}
 if($("applianceW").value===""||!Number.isFinite(watts)||watts<=0){alert("กรุณากรอกกำลังไฟ W ให้ถูกต้อง");return;}
 if($("applianceHours").value===""||!Number.isFinite(hours)||hours<0||hours>24){alert("กรุณากรอกชั่วโมงใช้งานระหว่าง 0 ถึง 24 ชั่วโมง");return;}
 if(!Number.isFinite(qty)||qty<1){alert("จำนวนเครื่องต้องไม่น้อยกว่า 1");return;}
-appliances.push({id:uid(),name,watts,volts:Math.max(0,volts||0),amps:(watts>0&&volts>0)?watts/volts:0,hz:Math.max(0,Number($("applianceHz").value)||0),qty,hours});
+const voltageRange=parseElectricalRange(voltsText);
+appliances.push({id:uid(),name,watts,voltsText,volts:voltageRange&&!voltageRange.isRange?voltageRange.min:0,amps:0,hzText,qty,hours});
 ["applianceName","applianceW","applianceV","applianceA","applianceHz","applianceHours"].forEach(id=>$(id).value="");$("applianceQty").value=1;
 renderElectricity();saveElectricityData();
 };
-window.refreshElectricityData=button=>{renderElectricity();saveElectricityData();if(button){button.textContent="✓ อัปเดตแล้ว";button.disabled=true;setTimeout(()=>{if(button.isConnected){button.textContent="↻ รีเฟรชข้อมูล";button.disabled=false;}},1400);}};
 window.updateAppliance=(i,key,value)=>{
 if(!appliances[i])return;
-if(key==="name")appliances[i][key]=value;
+if(key==="name"||key==="voltsText"||key==="hzText")appliances[i][key]=value;
 else{let number=Number(value);if(!Number.isFinite(number)||number<0)number=0;if(key==="qty")number=Math.max(1,number);if(key==="hours")number=Math.min(24,number);appliances[i][key]=number;}
-if(key==="watts"||key==="volts"){const w=Number(appliances[i].watts)||0,v=Number(appliances[i].volts)||0;appliances[i].amps=w>0&&v>0?w/v:0;}
+if(key==="watts"||key==="voltsText"||key==="volts"){const w=Number(appliances[i].watts)||0;appliances[i].amps=0;}
 renderElectricity();saveElectricityData();
 };
 window.deleteAppliance=i=>{if(!confirm("ต้องการลบเครื่องใช้ไฟฟ้านี้ใช่ไหม?"))return;appliances.splice(i,1);renderElectricity();saveElectricityData();};
