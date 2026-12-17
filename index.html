@@ -64,10 +64,15 @@ button{cursor:pointer}
 .voltage-calc{color:var(--green);font-weight:700}
 .refresh-row{display:flex;justify-content:flex-end;margin:0 0 10px}
 .refresh-btn{border:1px solid var(--line);background:#faf7f2;color:var(--accent);padding:8px 12px;border-radius:9px;font-size:12px;font-weight:700}
+.hours-refresh-row{display:flex;align-items:stretch;gap:8px}
+.hours-refresh-row input{flex:1;min-width:0}
+.hours-refresh-row .refresh-btn{flex-shrink:0;white-space:nowrap;padding:10px 11px;margin:0}
 @media(max-width:430px){
 .tab{font-size:10px;padding:10px 1px}
 .recipe-line{grid-template-columns:minmax(0,1fr) 55px 34px 52px 28px;gap:3px}
 .recipe-line select,.recipe-line input{font-size:11px;padding:7px}
+.hours-refresh-row{gap:6px}
+.hours-refresh-row .refresh-btn{font-size:11px;padding:10px 8px}
 }
 </style>
 </head>
@@ -175,7 +180,13 @@ button{cursor:pointer}
 <div class="field"><label>กระแสไฟ (A) — คำนวณอัตโนมัติ</label><input id="applianceA" type="number" min="0" step="0.01" placeholder="คำนวณจาก W ÷ V" readonly><p class="electric-help">แสดงปริมาณกระแสไฟฟ้าที่เครื่องใช้ขณะทำงาน คำนวณโดยอัตโนมัติจากกำลังไฟ (W) ÷ แรงดันไฟฟ้า (V) ค่าอาจแตกต่างจากการใช้งานจริงตามลักษณะของเครื่องใช้ไฟฟ้า</p></div>
 <div class="field"><label>ความถี่ตามป้ายเครื่อง</label><select id="applianceHz"><option value="50-60" selected>50–60 Hz</option><option value="50">50 Hz</option><option value="60">60 Hz</option></select><p class="electric-help">หากป้ายเครื่องระบุ 50–60Hz หมายถึงความถี่ไฟฟ้าที่เครื่องรองรับ โดยประเทศไทยใช้ความถี่ 50Hz ซึ่งอยู่ในช่วงที่เครื่องรองรับ</p></div>
 <div class="field"><label>จำนวนเครื่อง</label><input id="applianceQty" type="number" min="1" value="1"></div>
-<div class="field"><label>ใช้งานกี่ชั่วโมง/วัน</label><input id="applianceHours" type="number" min="0" max="24" step="0.5" placeholder="เช่น 8"></div>
+<div class="field">
+<label>ชั่วโมงใช้งาน/วัน</label>
+<div class="hours-refresh-row">
+<input id="applianceHours" type="number" min="0" max="24" step="0.5" placeholder="เช่น 8">
+<button class="refresh-btn" id="refreshElectricity" type="button">↻ รีเฟรชข้อมูล</button>
+</div>
+</div>
 </div>
 <p class="note" id="currentHint">กรอกกำลังไฟ W และแรงดันไฟ V ระบบจะคำนวณกระแสไฟ A ให้อัตโนมัติ (A = W ÷ V)</p>
 <button class="primary" id="addAppliance">＋ เพิ่มเครื่องใช้ไฟฟ้า</button>
@@ -187,7 +198,6 @@ button{cursor:pointer}
 <div class="metric"><small>ประเภทเครื่อง</small><b id="applianceTypes">0</b></div>
 <div class="metric"><small>จำนวนเครื่องทั้งหมด</small><b id="applianceTotalQty">0</b></div>
 </div>
-<div class="refresh-row"><button class="refresh-btn" id="refreshElectricity">↻ รีเฟรชข้อมูล</button></div>
 <div id="applianceList"></div>
 </div>
 </section>
